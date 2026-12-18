@@ -34,15 +34,14 @@ body.dark #bgfx{opacity:1}
 /* loader */
 #load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--cream);transition:clip-path 1s cubic-bezier(.8,0,.2,1);clip-path:circle(150% at 50% 50%)}
 #load.out{clip-path:circle(0% at 50% 50%)}
-#load svg{width:120px;height:auto;color:var(--teal)}
-#load svg path,#load svg circle{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards infinite alternate}
+#load img{width:min(170px,40vw);height:auto;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.94);opacity:.6}}
 @keyframes draw{to{stroke-dashoffset:0}}
 
 /* nav */
 nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;width:min(1200px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;box-shadow:0 8px 30px rgba(15,85,96,.12)}
 .brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal)}
-.brand svg{width:30px;height:auto}
-.brand b{font:500 20px/1 "Advent Pro",sans-serif;letter-spacing:.32em;color:var(--deep)}
+.brand img{height:46px;width:auto;display:block}
 nav ul{display:flex;gap:clamp(10px,2vw,26px);list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
 nav ul a{text-decoration:none}
 nav ul a:hover{color:var(--teal)}
@@ -86,6 +85,14 @@ nav ul a:hover{color:var(--teal)}
 .grp li{font:800 clamp(24px,2.8vw,38px)/1.15 Commissioner,sans-serif;letter-spacing:-.02em;margin-right:.55em;transition:color .25s,transform .25s;cursor:default}
 .grp li:hover{color:var(--teal);transform:translateY(-3px) rotate(-1.5deg)}
 .grp li em{font-style:normal;color:var(--crema)}
+.freddo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:34px}
+.freddo figure{margin:0;background:#fff;padding:10px 10px 14px;border-radius:22px;box-shadow:0 16px 40px rgba(15,85,96,.16)}
+.freddo figure:nth-child(1){transform:rotate(-3deg)}.freddo figure:nth-child(2){transform:rotate(2.5deg) translateY(18px)}
+.freddo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.freddo figcaption{font-weight:700;margin-top:10px;font-size:15px}
+.freddo figcaption span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flogo{width:min(180px,40vw);margin:0 auto 18px;display:block}
+@media(min-width:761px){.flogo{display:none}}
 @media(max-width:760px){#coffee .half{background:rgba(251,248,242,.88);border-radius:28px;padding:20px;backdrop-filter:blur(6px)}}
 
 /* menu (sticky stepper) */
@@ -93,7 +100,12 @@ nav ul a:hover{color:var(--teal)}
 #menu .stick{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
 #menu .bgword{position:absolute;inset:auto 0 4vh 0;font:900 clamp(90px,19vw,300px)/.8 Commissioner,sans-serif;color:rgba(47,163,182,.1);white-space:nowrap;text-align:center;letter-spacing:-.04em;transition:opacity .5s}
 .mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
-.mcat{position:relative;min-height:440px}
+.mcat{position:relative;min-height:600px}
+.mph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.mph figure{margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(15,85,96,.14);transform:rotate(var(--r));transition:transform .4s}
+.mph figure:hover{transform:rotate(0) scale(1.06)}
+.mph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.mph figcaption{font-size:12.5px;font-weight:600;padding:7px 10px}
 .mcat article{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
 .mcat article.on{opacity:1;transform:none;pointer-events:auto}
 .mcat .n{font:300 18px "Advent Pro",sans-serif;letter-spacing:.2em;color:var(--teal)}
@@ -105,7 +117,7 @@ nav ul a:hover{color:var(--teal)}
 .steps button{font:600 13px Commissioner,sans-serif;border:0;border-radius:99px;padding:0 14px;min-height:36px;background:rgba(15,85,96,.08);color:var(--deep);cursor:pointer;transition:.3s}
 .steps button.on{background:var(--teal);color:#fff}
 .mnote{font-size:13px;color:var(--mute);margin-top:18px}
-@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcat{min-height:62svh;background:rgba(251,248,242,.9);border-radius:28px;padding:22px}.mcat article{inset:22px}}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcat{min-height:76svh;background:rgba(251,248,242,.9);border-radius:28px;padding:22px}.mcat article{inset:22px}}
 
 /* stores */
 #stores{padding:clamp(90px,14vh,160px) 0}
@@ -160,14 +172,14 @@ footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
 <svg width="0" height="0" style="position:absolute" aria-hidden="true">
   <symbol id="m" viewBox="0 0 100 116"><path d="M8 108V8l40 74M92 108V8L52 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="95" r="12" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
 </svg>
-<div id="load"><svg viewBox="0 0 100 116"><path d="M8 108V8l40 74M92 108V8L52 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="95" r="12" fill="none" stroke="currentColor" stroke-width="6"/></svg></div>
+<div id="load"><img src="img/logo-teal.png" alt="ΜΙΚΡΟ Coffee Roasters"></div>
 <div id="bgfx"></div>
 <canvas id="gl"></canvas>
 <div id="bar"></div>
 <div id="cur"></div>
 
 <nav>
-  <a class="brand" href="#hero" aria-label="ΜΙΚΡΟ Coffee Roasters, αρχή"><svg><use href="#m"/></svg><b>ΜΙΚΡΟ</b></a>
+  <a class="brand" href="#hero" aria-label="ΜΙΚΡΟ Coffee Roasters, αρχή"><img src="img/logo-dark.png" alt="ΜΙΚΡΟ Coffee Roasters"></a>
   <ul>
     <li><a href="#coffee">Καφές</a></li>
     <li><a href="#menu">Μενού</a></li>
@@ -201,6 +213,7 @@ footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
       <span class="kick">Ο καφές</span>
       <h2>Όπως<br><span class="t">τον θες.</span></h2>
       <div class="drinks" id="drinks"></div>
+      <div class="freddo"><figure><img src="img/freddo-esp.jpg" alt="Freddo espresso σε διάφανο ποτήρι ΜΙΚΡΟ"><figcaption>Freddo Espresso<span>Στο διάφανο ποτήρι ΜΙΚΡΟ</span></figcaption></figure><figure><img src="img/freddo-cap.jpg" alt="Freddo cappuccino σε διάφανο ποτήρι ΜΙΚΡΟ"><figcaption>Freddo Cappuccino<span>Με αφρόγαλα από πάνω</span></figcaption></figure></div>
     </div>
   </div>
 </section>
@@ -249,6 +262,7 @@ footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
 <footer id="contact" data-f="5">
   <div class="wrap">
     <div class="fbig">
+      <img class="flogo" src="img/logo-dark.png" alt="ΜΙΚΡΟ Coffee Roasters">
       <h2>Τα λέμε<br><span class="t">στο ΜΙΚΡΟ.</span></h2>
       <p>Ακολούθησέ μας για νέα, προσφορές και ό,τι καινούργιο βγαίνει από τον πάγκο.</p>
       <div class="row"><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><a class="btn o" href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></div>
@@ -283,14 +297,14 @@ const drinks=[
 $('#drinks').innerHTML=drinks.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const cats=[
-  {h:'Πρωινό & brunch',w:'BRUNCH',p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
-  {h:'Σφολιατοειδή & κουλούρια',w:'ΦΟΥΡΝΟΣ',p:'Ζεστά, τραγανά, για το δρόμο.',i:['Κουλούρι «Σαμιώτης»','Σπανακόπιτα ταψιού','Χειροποίητη λουκανικόπιτα','Πεϊνιρλί','Μπουγάτσα','Κρουασάν βουτύρου','Κοτόπιτα ταψιού']},
-  {h:'Σάντουιτς & focaccia',w:'SANDO',p:'Γεμάτα, φρέσκα, ή φτιάξε το δικό σου.',i:['Focaccia Caesars','Focaccia γύρος','Club Sandwich','Αραβική πίτα κοτόπουλο','Κρουασάν σπέσιαλ','Φτιάξε το δικό σου']},
-  {h:'Burgers & fries',w:'BURGER',p:'Για όταν η πείνα είναι μεγάλη.',i:['Top Gun Burger','Hot Honey Burger','Cheese Burger','Truffle Fries','Κοτομπουκιές']},
-  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
-  {h:'Bowls & σαλάτες',w:'FRESH',p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
+  {h:'Πρωινό & brunch',w:'BRUNCH',ph:'brunch',pc:['Egg Benedict', 'French Toast', 'Healthy Bagel'],p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
+  {h:'Σφολιατοειδή & κουλούρια',w:'ΦΟΥΡΝΟΣ',ph:'bake',pc:['Κουλούρι «Σαμιώτης»', 'Σπανακόπιτα ταψιού', 'Κρουασάν βουτύρου'],p:'Ζεστά, τραγανά, για το δρόμο.',i:['Κουλούρι «Σαμιώτης»','Σπανακόπιτα ταψιού','Χειροποίητη λουκανικόπιτα','Πεϊνιρλί','Μπουγάτσα','Κρουασάν βουτύρου','Κοτόπιτα ταψιού']},
+  {h:'Σάντουιτς & focaccia',w:'SANDO',ph:'sando',pc:['Focaccia Caesars', 'Club Sandwich', 'Αραβική πίτα'],p:'Γεμάτα, φρέσκα, ή φτιάξε το δικό σου.',i:['Focaccia Caesars','Focaccia γύρος','Club Sandwich','Αραβική πίτα κοτόπουλο','Κρουασάν σπέσιαλ','Φτιάξε το δικό σου']},
+  {h:'Burgers & fries',w:'BURGER',ph:'burger',pc:['Top Gun Burger', 'Hot Honey Burger', 'Truffle Fries'],p:'Για όταν η πείνα είναι μεγάλη.',i:['Top Gun Burger','Hot Honey Burger','Cheese Burger','Truffle Fries','Κοτομπουκιές']},
+  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',ph:'sweet',pc:['Pancakes', 'Γλυκό pancake', 'Vaflaki'],p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
+  {h:'Bowls & σαλάτες',w:'FRESH',ph:'fresh',pc:['Energy Bowl', 'ΜΙΚΡΟ Salad', 'Caesar Salad'],p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
 ];
-$('#mcat').innerHTML=cats.map((c,i)=>`<article class="${i?'':'on'}"><span class="n">${String(i+1).padStart(2,'0')} / ${String(cats.length).padStart(2,'0')}</span><h3>${c.h}</h3><p>${c.p}</p><div class="chips">${c.i.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('#mcat').innerHTML=cats.map((c,i)=>`<article class="${i?'':'on'}"><span class="n">${String(i+1).padStart(2,'0')} / ${String(cats.length).padStart(2,'0')}</span><h3>${c.h}</h3><p>${c.p}</p><div class="mph">${c.pc.map((x,k)=>`<figure style="--r:${[-3,2,-1.5][k]}deg"><img src="img/${c.ph}-${k+1}.jpg" alt="${x}" loading="lazy"><figcaption>${x}</figcaption></figure>`).join('')}</div><div class="chips">${c.i.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 $('#steps').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${c.h.split(' ')[0]}</button>`).join('');
 $('#areas').innerHTML=['Μυτιλήνη','Παγανή','Καρά Τεπές','Άνω Χάλικας','Αλυφαντά','Βαρειά','Καγιάνι','Κράτηγος','Μόρια','Παναγιούδα','Πάμφιλα','Θερμή','Λουτρά','Πανεπιστήμιο'].map(x=>`<span>${x}</span>`).join('');
 const mq=['Freddo Espresso','Cappuccino','Ελληνικός','Φραπέ','Σοκολάτα με Μαστίχα Χίου','Pancakes','Κουλούρι Σαμιώτης'];
@@ -350,25 +364,22 @@ const TEAL='#2fa3b6',DEEP='#1f7f90';
 const drawLogo=(cx,cy,s,col)=>{g.save();g.translate(cx,cy);g.scale(s,s);g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.lineJoin='round';
   g.beginPath();g.moveTo(-42,50);g.lineTo(-42,-58);g.lineTo(-2,24);g.moveTo(42,50);g.lineTo(42,-58);g.lineTo(2,24);g.stroke();
   g.beginPath();g.arc(0,37,12,0,Math.PI*2);g.stroke();g.restore()};
+const logoImg=new Image();logoImg.src='img/logo-teal.png';
 const paintCup=()=>{
   g.fillStyle='#fff';g.fillRect(0,0,TW,TH);
   const n=44,w=TW/n;g.fillStyle=TEAL;for(let i=0;i<n;i+=2)g.fillRect(i*w,0,w,TH);
   // two labels (front/back)
   [TW*.25,TW*.75].forEach(cx=>{
-    const lw=TW*.2,lh=TH*.62,cy=TH*.5;
+    const lw=TW*.25,lh=TH*.66,cy=TH*.5;
     g.fillStyle='#fff';g.beginPath();g.ellipse(cx,cy,lw/2+28,lh/2+30,0,0,Math.PI*2);g.fill();
     g.setLineDash([16,12]);g.strokeStyle=DEEP;g.lineWidth=4;g.beginPath();g.ellipse(cx,cy,lw/2+10,lh/2+12,0,0,Math.PI*2);g.stroke();g.setLineDash([]);
-    drawLogo(cx,cy-40,2.15,DEEP);
-    g.fillStyle=DEEP;g.textAlign='center';g.textBaseline='middle';
-    g.font='500 64px "Advent Pro", "Commissioner", sans-serif';
-    if(g.letterSpacing!==undefined)g.letterSpacing='22px';
-    g.fillText('ΜΙΚΡΟ',cx+11,cy+150);
-    if(g.letterSpacing!==undefined)g.letterSpacing='4px';
-    g.font='600 30px "Commissioner", sans-serif';g.fillText('COFFEE ROASTERS',cx+2,cy+204);
+    if(logoImg.complete&&logoImg.naturalWidth){const lh2=lh*.92,lw2=lh2*logoImg.naturalWidth/logoImg.naturalHeight;g.drawImage(logoImg,cx-lw2/2,cy-lh2/2,lw2,lh2)}
+    else{drawLogo(cx,cy,2.15,DEEP)}
   });
 };
 paintCup();
 const cupTex=new THREE.CanvasTexture(tc);cupTex.encoding=THREE.sRGBEncoding;cupTex.anisotropy=8;
+logoImg.onload=()=>{paintCup();cupTex.needsUpdate=true};
 
 /* foam texture */
 const fc=document.createElement('canvas');fc.width=fc.height=512;const f=fc.getContext('2d');
@@ -426,7 +437,7 @@ const KM=[
   {x:.55,y:2.0,z:-2.5,rx:.7,ry:2.2,rz:.2,s:.7,tw:0},
   {x:0,y:1.9,z:-2.5,rx:.15,ry:6.28,rz:-.1,s:.7,tw:0},
   {x:-.85,y:.1,z:-2,rx:.12,ry:9.4,rz:.05,s:.55,tw:1},
-  {x:.95,y:-2.6,z:-1.5,rx:.35,ry:12.5,rz:-.5,s:.5,tw:0},
+  {x:1.25,y:-3.6,z:-2,rx:.35,ry:12.5,rz:-.5,s:.42,tw:0},
   {x:0,y:1.6,z:-1,rx:1.05,ry:15.7,rz:0,s:.8,tw:0}];
 const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
 const L=(a,b,k)=>a+(b-a)*k;
