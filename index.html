@@ -1,361 +1,264 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="el">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Mikro Coffee Roasters</title>
-<meta name="claude:search" content="An animated 3D scrolling website for a specialty coffee roaster on the Surf Coast. Thousands of 3D coffee beans swirl, roast from green to brown and reshape into a globe, a wave and the brand name as you scroll through origins, house blends, the roastery and impact story. Dark navy and gold brand palette, like an award-style scrollytelling landing page.">
-<meta name="description" content="Mikro Coffee Roasters: micro lot and specialty coffee, roasted in Torquay. Certified B Corp, direct trade.">
+<title>ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη</title>
+<meta name="description" content="ΜΙΚΡΟ Coffee Roasters στη Μυτιλήνη: καφές, σφολιατοειδή, burgers, pancakes και brunch. Δύο καταστήματα, στο Γήπεδο και στην Επάνω Σκάλα, και delivery σε όλη την πόλη.">
+<meta property="og:title" content="ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη">
+<meta property="og:description" content="Μικρό ποτήρι. Μεγάλη γεύση. Καφές, φαγητό και delivery από το Γήπεδο και την Επάνω Σκάλα.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Bevan&family=Big+Shoulders+Display:wght@300;800;900&family=Poppins:wght@400;500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800;900&family=Advent+Pro:wght@300;500&display=swap" rel="stylesheet">
 <style>
-:root{color-scheme:dark;--navy:#172351;--deep:#0b1230;--blue:#334fb4;--ice:#e9eef7;--gold:#e0b04a;--ink:#f4f6fb;--mute:#aab3d1}
+:root{--teal:#2fa3b6;--deep:#0f5560;--ink:#10272b;--cream:#fbf8f2;--paper:#ffffff;--coffee:#3a2215;--crema:#d98a35;--mute:#4f6a6f}
 *{box-sizing:border-box;min-width:0}
-html{scroll-padding-top:72px}
+html{scroll-padding-top:80px;background:var(--cream)}
 html.lenis,html.lenis body{height:auto}
 .lenis.lenis-smooth{scroll-behavior:auto!important}
-body{margin:0;background:var(--deep);color:var(--ink);font:16px/1.6 Poppins,system-ui,sans-serif;overflow-x:clip}
-img{display:block;max-width:100%}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
 a{color:inherit}
-h1,h2,h3{font-family:"Big Shoulders Display",Impact,sans-serif;font-weight:900;line-height:.9;margin:0;letter-spacing:.005em}
-h2{font-size:clamp(52px,9vw,140px);text-transform:uppercase}
-p{margin:0 0 1em;max-width:62ch}
-.serif{font-family:Bevan,Georgia,serif;font-weight:400}
-.gold{color:var(--gold)}
+h1,h2,h3{font-family:Commissioner,system-ui,sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(44px,7.4vw,112px)}
+p{margin:0 0 1em;max-width:60ch}
+.t{color:var(--teal)}
 .wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
-section{position:relative;z-index:2}
+section,footer{position:relative;z-index:2}
+.kick{display:inline-block;font-weight:600;font-size:14px;color:var(--deep);background:rgba(47,163,182,.14);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.stripes{background:repeating-linear-gradient(90deg,var(--teal) 0 26px,#fff 26px 52px)}
 
-/* 3D canvas */
 #gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
-#grain{position:fixed;inset:-50%;z-index:3;pointer-events:none;opacity:.07;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");animation:grain 1s steps(6) infinite}
-@keyframes grain{0%{transform:translate(0,0)}33%{transform:translate(-4%,3%)}66%{transform:translate(3%,-5%)}100%{transform:translate(-2%,2%)}}
+#bgfx{position:fixed;inset:0;z-index:0;background:var(--deep);opacity:0;transition:opacity .7s;pointer-events:none}
+body.dark #bgfx{opacity:1}
 
 /* loader */
-#load{position:fixed;inset:0;z-index:50;background:var(--navy);display:grid;place-items:center;transition:clip-path 1.1s cubic-bezier(.8,0,.2,1);clip-path:inset(0 0 0 0)}
-#load.out{clip-path:inset(0 0 100% 0)}
-#load img{width:min(220px,50vw);animation:pulse 1.4s ease-in-out infinite}
-#load b{display:block;text-align:center;margin-top:18px;font:600 13px Poppins;color:var(--gold)}
-@keyframes pulse{50%{opacity:.55;transform:scale(.97)}}
+#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--cream);transition:clip-path 1s cubic-bezier(.8,0,.2,1);clip-path:circle(150% at 50% 50%)}
+#load.out{clip-path:circle(0% at 50% 50%)}
+#load svg{width:120px;height:auto;color:var(--teal)}
+#load svg path,#load svg circle{stroke-dasharray:400;stroke-dashoffset:400;animation:draw 1.6s ease forwards infinite alternate}
+@keyframes draw{to{stroke-dashoffset:0}}
 
 /* nav */
-nav{position:fixed;top:0;left:0;right:0;z-index:20;display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px clamp(16px,4vw,40px);mix-blend-mode:difference}
-nav .logo img{height:46px;width:auto}
-nav ul{display:flex;gap:clamp(12px,2.4vw,32px);list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
-nav ul a{text-decoration:none;position:relative}
-nav ul a::after{content:"";position:absolute;left:0;right:100%;bottom:-3px;height:2px;background:currentColor;transition:right .35s}
-nav ul a:hover::after{right:0}
-.shop{border:2px solid #fff;border-radius:99px;padding:9px 18px;text-decoration:none;font-weight:600;font-size:14px;white-space:nowrap}
-@media(max-width:820px){nav ul{display:none}}
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;width:min(1200px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;box-shadow:0 8px 30px rgba(15,85,96,.12)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal)}
+.brand svg{width:30px;height:auto}
+.brand b{font:500 20px/1 "Advent Pro",sans-serif;letter-spacing:.32em;color:var(--deep)}
+nav ul{display:flex;gap:clamp(10px,2vw,26px);list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:15px;transition:transform .3s,background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px) scale(1.03);background:var(--deep)}
+.btn.o{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn.o:hover{background:var(--deep);color:#fff}
+.btn svg{width:18px;height:18px}
+@media(max-width:860px){nav ul{display:none}}
 
-/* progress */
-#bar{position:fixed;left:0;top:0;height:3px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--gold);z-index:30}
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--teal);z-index:40}
 
 /* hero */
-#hero{min-height:100vh;display:grid;align-items:end;padding-bottom:clamp(40px,8vh,90px)}
-#hero h1{font-size:clamp(64px,15.5vw,250px);text-transform:uppercase;line-height:.82}
-#hero h1 .l{display:block;overflow:hidden}
-#hero h1 .l>span{display:inline-block}
-#hero .ch{display:inline-block;will-change:transform}
-.hero-row{display:flex;justify-content:space-between;align-items:end;gap:24px;flex-wrap:wrap;margin-top:28px}
-.hero-row p{font-size:clamp(16px,1.5vw,19px);color:var(--mute);max-width:44ch;margin:0}
-.hero-row p strong{color:var(--ink);font-weight:600}
-.cta{display:inline-flex;align-items:center;gap:12px;background:var(--gold);color:var(--deep);font-weight:600;padding:16px 26px;border-radius:99px;text-decoration:none;transition:transform .3s}
-.cta:hover{transform:scale(1.06) rotate(-2deg)}
-.cta svg{width:18px;height:18px}
-.scrollhint{position:absolute;right:clamp(16px,4vw,40px);top:50%;writing-mode:vertical-rl;font-size:13px;color:var(--mute);display:flex;gap:12px;align-items:center}
-.scrollhint i{display:block;width:2px;height:70px;background:linear-gradient(var(--gold),transparent);animation:drip 1.8s infinite}
-@keyframes drip{0%{transform:scaleY(0);transform-origin:top}50%{transform:scaleY(1);transform-origin:top}51%{transform-origin:bottom}100%{transform:scaleY(0);transform-origin:bottom}}
+#hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 60px}
+#hero .wrap{width:100%}
+#hero h1{font-size:clamp(56px,9.6vw,150px);max-width:9ch}
+#hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .in{display:inline-block}
+#hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);margin:26px 0 30px;max-width:40ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.where{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}
+.where span{font-size:14px;font-weight:500;background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 4px 14px rgba(15,85,96,.08)}
+.where i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(47,163,182,.2);animation:ping 1.6s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 8px rgba(47,163,182,0)}}
+@media(max-width:760px){#hero{align-items:end;padding-top:52svh}#hero h1{font-size:clamp(48px,14vw,72px)}}
 
 /* marquee */
-.marq{background:var(--gold);color:var(--deep);padding:16px 0;overflow:hidden;transform:rotate(-2.5deg) scale(1.06);z-index:4;position:relative;margin:40px 0}
-.marq.b{background:var(--blue);color:#fff;transform:rotate(2deg) scale(1.06);margin-top:-30px}
-.marq .t{display:flex;width:max-content;font:900 clamp(30px,5vw,64px)/1 "Big Shoulders Display";text-transform:uppercase;white-space:nowrap}
-.marq .t span{padding:0 .5em;display:flex;align-items:center;gap:.5em}
-.marq .t span::after{content:"";width:.5em;height:.7em;border-radius:50%;background:currentColor;display:inline-block;margin-left:.5em;transform:rotate(30deg);clip-path:ellipse(50% 50% at 50% 50%);box-shadow:inset .08em 0 0 0 var(--gold)}
+.marq{overflow:hidden;background:var(--deep);color:#fff;padding:18px 0;transform:rotate(-2deg) scale(1.05);position:relative;z-index:3}
+.marq.s{background:var(--teal);transform:rotate(1.6deg) scale(1.05);margin-top:-14px}
+.marq .tr{display:flex;width:max-content;font:800 clamp(26px,4.2vw,54px)/1 Commissioner,sans-serif;white-space:nowrap}
+.marq .tr span{padding:0 .45em;display:flex;align-items:center;gap:.9em}
+.marq .tr span::after{content:"";width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.6}
 
-/* farm */
-#farm{padding:clamp(90px,16vh,180px) 0}
-.split{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:clamp(28px,5vw,80px);align-items:center}
-@media(max-width:860px){.split{grid-template-columns:minmax(0,1fr)}}
-.kick{font-weight:600;color:var(--gold);font-size:15px;margin-bottom:14px;display:block}
-.big p{font-size:clamp(17px,1.5vw,20px);color:#d5dbef}
-.reveal{clip-path:inset(18% 18% 18% 18% round 30px);overflow:hidden;border-radius:30px}
-.reveal img{width:100%;height:100%;object-fit:cover;transform:scale(1.35)}
-.farmimg{aspect-ratio:4/5}
-.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:28px}
-.duo .card{background:rgba(23,35,81,.75);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.1);border-radius:20px;padding:20px}
-.duo .card b{display:block;font:800 clamp(26px,3vw,38px)/1 "Big Shoulders Display";color:var(--gold);margin-bottom:6px}
-.duo .card span{font-size:14px;color:var(--mute)}
-.farmer{display:flex;gap:18px;align-items:center;margin-top:28px}
-.farmer img{width:110px;height:110px;border-radius:50%;object-fit:cover;border:3px solid var(--gold)}
-.farmer p{margin:0;font-size:15px;color:#d5dbef}
+/* coffee */
+#coffee{padding:clamp(100px,16vh,180px) 0}
+.half{margin-left:auto;width:min(620px,100%)}
+.drinks{margin-top:30px}
+.grp{border-top:2px solid var(--ink);padding:16px 0 10px}
+.grp h3{font-size:15px;font-weight:600;color:var(--teal);letter-spacing:0;margin-bottom:6px}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.grp li{font:800 clamp(24px,2.8vw,38px)/1.15 Commissioner,sans-serif;letter-spacing:-.02em;margin-right:.55em;transition:color .25s,transform .25s;cursor:default}
+.grp li:hover{color:var(--teal);transform:translateY(-3px) rotate(-1.5deg)}
+.grp li em{font-style:normal;color:var(--crema)}
+@media(max-width:760px){#coffee .half{background:rgba(251,248,242,.88);border-radius:28px;padding:20px;backdrop-filter:blur(6px)}}
 
-/* roast */
-#roast{height:340vh}
-#roast .stick{position:sticky;top:0;height:100vh;display:grid;align-content:center;overflow:hidden}
-#roast h2{font-size:clamp(60px,13vw,220px);text-align:center}
-#roast .stick,#hero,#farm .big,#origins .head,footer{text-shadow:0 2px 18px rgba(11,18,48,.9),0 0 4px rgba(11,18,48,.6)}
-#roast h2 .w{display:inline-block}
-.stages{display:flex;justify-content:center;gap:clamp(6px,1.4vw,18px);flex-wrap:wrap;margin-top:26px}
-.stages span{padding:9px 16px;border-radius:99px;border:1.5px solid rgba(255,255,255,.25);font-size:14px;font-weight:500;transition:.4s;background:rgba(11,18,48,.5)}
-.stages span.on{background:var(--gold);color:var(--deep);border-color:var(--gold);transform:scale(1.08)}
-.roastinfo{display:flex;justify-content:center;gap:clamp(20px,6vw,90px);margin-top:36px;text-align:center;flex-wrap:wrap}
-.roastinfo b{display:block;font:900 clamp(40px,6vw,84px)/1 "Big Shoulders Display";color:var(--gold)}
-.roastinfo span{color:var(--mute);font-size:14px}
-.roastnote{text-align:center;margin:30px auto 0;color:#d5dbef;max-width:56ch;padding:0 16px}
+/* menu (sticky stepper) */
+#menu{height:620vh}
+#menu .stick{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+#menu .bgword{position:absolute;inset:auto 0 4vh 0;font:900 clamp(90px,19vw,300px)/.8 Commissioner,sans-serif;color:rgba(47,163,182,.1);white-space:nowrap;text-align:center;letter-spacing:-.04em;transition:opacity .5s}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.mcat{position:relative;min-height:440px}
+.mcat article{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.mcat article.on{opacity:1;transform:none;pointer-events:auto}
+.mcat .n{font:300 18px "Advent Pro",sans-serif;letter-spacing:.2em;color:var(--teal)}
+.mcat h3{font-size:clamp(44px,6vw,92px);margin:6px 0 16px}
+.mcat p{color:var(--mute);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(15,85,96,.08)}
+.steps{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.steps button{font:600 13px Commissioner,sans-serif;border:0;border-radius:99px;padding:0 14px;min-height:36px;background:rgba(15,85,96,.08);color:var(--deep);cursor:pointer;transition:.3s}
+.steps button.on{background:var(--teal);color:#fff}
+.mnote{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcat{min-height:62svh;background:rgba(251,248,242,.9);border-radius:28px;padding:22px}.mcat article{inset:22px}}
 
-/* origins horizontal */
-#origins{height:auto}
-#origins .pin{height:100vh;display:flex;flex-direction:column;justify-content:center;overflow:hidden}
-#origins .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:clamp(18px,4vh,40px)}
-#origins .head p{color:var(--mute);margin:0;max-width:40ch}
-.track{display:flex;gap:clamp(16px,2.5vw,32px);padding:0 clamp(16px,4vw,40px);width:max-content;will-change:transform}
-.ocard{width:clamp(280px,30vw,420px);flex:none;background:var(--ice);color:var(--navy);border-radius:28px;overflow:hidden;transform-style:preserve-3d;transition:transform .2s ease-out;position:relative}
-.ocard .im{aspect-ratio:1/0.82;overflow:hidden}
-.ocard .im img{width:100%;height:100%;object-fit:cover;object-position:center 40%;transition:transform .6s}
-.ocard:hover .im img{transform:scale(1.08)}
-.ocard .tx{padding:18px 22px 22px}
-.ocard h3{font-size:clamp(34px,3.2vw,46px);text-transform:uppercase;color:var(--navy)}
-.ocard .meta{font-size:13px;color:#4a5680;margin:4px 0 10px}
-.ocard .notes{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:12px}
-.ocard .notes span{background:var(--navy);color:#fff;border-radius:99px;padding:4px 11px;font-size:12.5px}
-.dots{display:flex;align-items:center;gap:5px;font-size:13px;color:#4a5680}
-.dots i{width:12px;height:12px;border-radius:50%;border:2px solid var(--navy)}
-.dots i.f{background:var(--navy)}
-.dots i.h{background:linear-gradient(90deg,var(--navy) 50%,transparent 50%)}
-.ocard .tag{position:absolute;top:16px;left:16px;background:var(--gold);color:var(--deep);font-weight:600;font-size:12.5px;padding:5px 12px;border-radius:99px}
-@media(max-width:760px){#origins .pin{height:auto;padding:90px 0}.track{width:auto;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:16px}.ocard{scroll-snap-align:center;width:82vw}}
+/* stores */
+#stores{padding:clamp(90px,14vh,160px) 0}
+#stores .head{text-align:center;margin:0 auto 46vh}
+#stores .head p{margin:16px auto 0;color:var(--mute)}
+.shops{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(14px,3vw,36px)}
+.shop{background:#fff;border-radius:34px;padding:clamp(22px,3vw,38px);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(15,85,96,.12);transition:transform .5s}
+.shop:hover{transform:translateY(-8px) rotate(-.6deg)}
+.shop::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--teal) 0 22px,#fff 22px 44px)}
+.shop .lbl{font:300 16px "Advent Pro",sans-serif;letter-spacing:.28em;color:var(--teal);margin-top:10px;display:block}
+.shop h3{font-size:clamp(40px,5vw,72px);margin:6px 0 10px}
+.shop address{font-style:normal;font-size:18px;font-weight:500;margin-bottom:22px}
+.shop .row .btn{min-height:44px}
+@media(max-width:760px){.shops{grid-template-columns:minmax(0,1fr)}#stores .head{margin-bottom:34svh}}
 
-/* blends stack */
-#blends{padding:clamp(80px,14vh,160px) 0 0}
-#blends .intro{margin-bottom:40px}
-.stack{position:relative}
-.bcard{position:sticky;top:clamp(70px,10vh,110px);height:min(78vh,640px);border-radius:36px;margin:0 clamp(12px,3vw,40px) 6vh;overflow:hidden;display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);align-items:center;box-shadow:0 -20px 60px rgba(0,0,0,.35);transform-origin:50% 0}
-.bcard .t{padding:clamp(24px,5vw,70px)}
-.bcard h3{font-size:clamp(56px,9vw,150px);text-transform:uppercase}
-.bcard .sub{font-weight:600;margin:12px 0 10px;font-size:15px;opacity:.85}
-.bcard p{font-size:clamp(15px,1.3vw,18px)}
-.bcard .img{height:100%;overflow:hidden}
-.bcard .img img{width:100%;height:100%;object-fit:cover;object-position:62% 50%}
-.bcard .pill{display:inline-block;border:2px solid currentColor;border-radius:99px;padding:6px 14px;font-weight:600;font-size:13.5px;margin:4px 6px 0 0}
-@media(max-width:760px){.bcard{grid-template-columns:minmax(0,1fr);height:auto;min-height:78vh;grid-template-rows:auto 1fr}.bcard .img{height:38vh;order:-1}.bcard h3{font-size:clamp(48px,14vw,80px)}}
-
-/* torquay */
-#torquay{height:260vh}
-#torquay .stick{position:sticky;top:0;height:100vh;overflow:hidden;display:grid;place-items:center}
-#torquay .bg{position:absolute;inset:0;clip-path:inset(30% 30% 30% 30% round 40px);will-change:clip-path}
-#torquay .bg img{width:100%;height:100%;object-fit:cover;transform:scale(1.4)}
-#torquay .bg::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(11,18,48,.15),rgba(11,18,48,.75))}
-#torquay .txt{position:relative;text-align:center;padding:0 16px}
-#torquay h2{font-size:clamp(56px,12vw,200px);text-shadow:0 10px 40px rgba(0,0,0,.35)}
-#torquay .txt p{margin:16px auto 0;font-size:clamp(16px,1.6vw,20px);max-width:46ch}
-.collage{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1fr);gap:clamp(12px,2vw,24px);padding:clamp(60px,10vh,120px) 0}
-.collage figure{margin:0;border-radius:24px;overflow:hidden;aspect-ratio:3/4}
-.collage figure:nth-child(2){transform:translateY(12%)}
-.collage img{width:100%;height:118%;object-fit:cover}
-.collage figcaption{display:none}
-@media(max-width:620px){.collage{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.collage figure:nth-child(3){display:none}}
-
-/* impact */
-#impact{background:var(--ice);color:var(--navy);padding:clamp(90px,14vh,160px) 0;border-radius:48px 48px 0 0;margin-top:40px}
-#impact h2{color:var(--navy)}
-#impact .kick{color:var(--blue)}
-.nums{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px);margin:clamp(40px,6vh,70px) 0}
-.num{background:#fff;border-radius:28px;padding:clamp(20px,2.4vw,32px);transition:transform .4s,background .4s}
-.num:hover{transform:translateY(-8px) rotate(-1.5deg);background:var(--gold)}
-.num b{display:block;font:900 clamp(52px,6.5vw,100px)/.9 "Big Shoulders Display";color:var(--navy)}
-.num span{display:block;margin-top:10px;font-size:14.5px;color:#3c4772}
-@media(max-width:900px){.nums{grid-template-columns:repeat(2,minmax(0,1fr))}}
-.bars{max-width:720px;margin:0 0 50px}
-.bars div{display:grid;grid-template-columns:9em minmax(0,1fr) 3.5em;align-items:center;gap:12px;margin:10px 0;font-size:14.5px}
-.bars i{display:block;height:18px;border-radius:99px;background:var(--navy);width:0;transition:width 1.6s cubic-bezier(.2,.8,.2,1)}
-.bars div:last-child i{background:#b7c0dc}
-.bars.go i{width:var(--w)}
-.quote{font:400 clamp(24px,3.2vw,44px)/1.3 Bevan,Georgia,serif;max-width:28ch;margin:30px 0 10px}
-.quote+cite{font-style:normal;font-weight:600;color:var(--blue)}
-.shep{display:grid;grid-template-columns:auto minmax(0,1fr);gap:20px;align-items:center;margin-top:60px;background:var(--navy);color:#fff;border-radius:28px;padding:clamp(18px,3vw,32px)}
-.shep p{margin:0;color:#d5dbef}
-.shep b{font:900 clamp(30px,3.6vw,48px)/1 "Big Shoulders Display";color:var(--gold);text-transform:uppercase}
-@media(max-width:620px){.shep{grid-template-columns:minmax(0,1fr)}}
-
-/* more */
-#more{background:var(--ice);color:var(--navy);padding:0 0 clamp(80px,12vh,140px)}
-.more{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
-.more a{text-decoration:none;background:#fff;border-radius:28px;overflow:hidden;display:block;transition:transform .4s}
-.more a:hover{transform:translateY(-8px)}
-.more .im{aspect-ratio:4/3;overflow:hidden;background:#dde4f2}
-.more img{width:100%;height:100%;object-fit:cover}
-.more .tx{padding:18px 22px}
-.more h3{font-size:clamp(30px,3vw,40px);text-transform:uppercase;color:var(--navy)}
-.more p{margin:6px 0 0;font-size:14.5px;color:#3c4772}
-@media(max-width:820px){.more{grid-template-columns:minmax(0,1fr)}}
+/* delivery */
+#delivery{min-height:200vh;color:#fff;overflow:clip}
+#delivery .stick{position:sticky;top:0;min-height:100svh;display:grid;align-content:center;padding:100px 0}
+#delivery h2{font-size:clamp(52px,10vw,170px);text-align:center}
+#delivery h2 .t{color:#7fd9e6}
+#delivery .lead{text-align:center;margin:22px auto 28px;font-size:clamp(17px,1.5vw,20px);color:#cfe7ea;max-width:46ch}
+#delivery .row{justify-content:center}
+#delivery .btn{background:#fff;color:var(--deep)}
+#delivery .btn:hover{background:var(--teal);color:#fff}
+.areas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px;max-width:860px;margin-inline:auto}
+.areas span{border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:14px}
+.combo{margin:34px auto 0;max-width:560px;text-align:center;background:rgba(255,255,255,.08);border-radius:24px;padding:18px 22px;font-size:16px}
+.combo b{color:#7fd9e6}
+.speed{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px)}
 
 /* footer */
-footer{position:relative;z-index:2;min-height:100vh;display:grid;align-content:end;padding:clamp(60px,10vh,100px) 0 28px}
-.fgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1fr);gap:28px;margin-top:40vh}
-.fgrid h4{margin:0 0 10px;font-size:15px;color:var(--gold);font-weight:600}
-.fgrid p,.fgrid a{color:#d5dbef;font-size:15px}
-.fgrid ul{list-style:none;padding:0;margin:0}
-.fgrid li{margin:4px 0}
-.fbig{font:900 clamp(40px,6vw,90px)/.9 "Big Shoulders Display";text-transform:uppercase}
-.legal{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;border-top:1px solid rgba(255,255,255,.15);margin-top:50px;padding-top:20px;font-size:13px;color:var(--mute)}
-@media(max-width:760px){.fgrid{grid-template-columns:minmax(0,1fr);margin-top:50vh}}
+footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
+.fbig{text-align:center;margin-bottom:6vh}
+.fbig h2{font-size:clamp(56px,12vw,190px)}
+.fbig p{margin:14px auto 22px;color:var(--mute);font-size:18px}
+.fbig .row{justify-content:center}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:24px}
+.fcols h4{margin:0 0 6px;font-size:14px;color:var(--teal)}
+.fcols p,.fcols a{font-size:15px;margin:0}
+.fcols ul{list-style:none;margin:0;padding:0}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:26px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}footer{padding-top:40svh}}
 
-/* cursor */
-#cur{position:fixed;left:0;top:0;width:16px;height:16px;border-radius:50%;background:var(--gold);z-index:60;pointer-events:none;mix-blend-mode:difference;transform:translate(-50%,-50%);transition:width .3s,height .3s}
-#cur.big{width:70px;height:70px}
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--teal);z-index:70;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;mix-blend-mode:multiply}
+#cur.big{width:64px;height:64px;opacity:.45}
 @media(hover:none){#cur{display:none}}
-
-@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.reveal{clip-path:none}.reveal img{transform:none}#torquay .bg{clip-path:none}}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<div id="load"><div><img src="img/logo-w.png" alt="Mikro Coffee Roasters"><b id="pct">Roasting… 0%</b></div></div>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 100 116"><path d="M8 108V8l40 74M92 108V8L52 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="95" r="12" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+</svg>
+<div id="load"><svg viewBox="0 0 100 116"><path d="M8 108V8l40 74M92 108V8L52 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="95" r="12" fill="none" stroke="currentColor" stroke-width="6"/></svg></div>
+<div id="bgfx"></div>
 <canvas id="gl"></canvas>
-<div id="grain"></div>
 <div id="bar"></div>
 <div id="cur"></div>
 
 <nav>
-  <a class="logo" href="#hero" aria-label="Mikro Coffee Roasters home"><img src="img/logo-w.png" alt="Mikro Coffee Roasters"></a>
+  <a class="brand" href="#hero" aria-label="ΜΙΚΡΟ Coffee Roasters, αρχή"><svg><use href="#m"/></svg><b>ΜΙΚΡΟ</b></a>
   <ul>
-    <li><a href="#farm">Farms</a></li>
-    <li><a href="#roast">Roastery</a></li>
-    <li><a href="#origins">Origins</a></li>
-    <li><a href="#blends">Blends</a></li>
-    <li><a href="#impact">Impact</a></li>
-    <li><a href="#visit">Visit</a></li>
+    <li><a href="#coffee">Καφές</a></li>
+    <li><a href="#menu">Μενού</a></li>
+    <li><a href="#stores">Καταστήματα</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact">Επικοινωνία</a></li>
   </ul>
-  <a class="shop" href="https://mikro.coffee" target="_blank" rel="noopener">Shop coffee</a>
+  <a class="btn" href="#delivery">Παράγγειλε</a>
 </nav>
 
 <main>
 <section id="hero" data-f="0">
-  <div class="scrollhint">Scroll to roast <i></i></div>
   <div class="wrap">
-    <h1><span class="l"><span class="spl">Micro lot.</span></span><span class="l"><span class="spl gold">Big flavour.</span></span></h1>
-    <div class="hero-row">
-      <p><strong>Mikro Coffee Roasters</strong> is a Certified B Corp roastery in Torquay, on Victoria's Surf Coast, roasting specialty coffee bought through direct trade relationships with farms.</p>
-      <a class="cta" href="https://mikro.coffee" target="_blank" rel="noopener">Explore the coffee <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+    <span class="kick">Coffee Roasters · Μυτιλήνη</span>
+    <h1><span class="l"><span class="in">Μικρό</span></span><span class="l"><span class="in">ποτήρι.</span></span><span class="l"><span class="in t">Μεγάλη</span></span><span class="l"><span class="in t">γεύση.</span></span></h1>
+    <p class="lead">Καφές όπως τον θες, φρέσκα σφολιατοειδή, burgers, pancakes και brunch. Σε δύο σημεία της Μυτιλήνης, με delivery σε όλη την πόλη.</p>
+    <div class="row">
+      <a class="btn" href="#delivery">Παράγγειλε delivery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn o" href="#menu">Δες το μενού</a>
+    </div>
+    <div class="where"><span><i></i>Γήπεδο · Ε. Βοστάνη 1</span><span><i></i>Επάνω Σκάλα · Ναυμαχίας Έλλης 39</span></div>
+  </div>
+</section>
+
+<div class="marq"><div class="tr" data-d="1"></div></div>
+<div class="marq s"><div class="tr" data-d="-1"></div></div>
+
+<section id="coffee" data-f="1">
+  <div class="wrap">
+    <div class="half">
+      <span class="kick">Ο καφές</span>
+      <h2>Όπως<br><span class="t">τον θες.</span></h2>
+      <div class="drinks" id="drinks"></div>
     </div>
   </div>
 </section>
 
-<div class="marq"><div class="t" data-dir="1"></div></div>
-
-<section id="farm" data-f="1">
-  <div class="wrap split">
-    <div class="reveal farmimg"><img src="img/farm.jpg" alt="Terraced coffee farm under tall shade trees"></div>
-    <div class="big">
-      <span class="kick">It starts at the farm</span>
-      <h2>Direct<br><span class="gold">trade.</span></h2>
-      <p style="margin-top:24px">Mikro buys from farms it knows by name. Producers like Wilton Benitez in Colombia's Cauca region and Arriga Estate in Mareeba, Queensland, a Mikro direct trade partner since 2019, set the flavour long before the beans reach Torquay.</p>
-      <div class="farmer"><img src="img/benitez.jpg" alt="Wilton Benitez Colombia coffee jar"><p><b>Limited release, Wilton Benitez.</b> Yellow Bourbon given a 48-hour anaerobic fermentation with thermal shock. Guava, mango, passionfruit and kiwi.</p></div>
-      <div class="duo">
-        <div class="card"><b>Micro lot</b><span>Small, traceable lots from named producers</span></div>
-        <div class="card"><b>Since 2019</b><span>Direct trade with Arriga Estate, Australia</span></div>
+<section id="menu" data-f="2">
+  <div class="stick">
+    <div class="bgword" id="bgword">ΜΕΝΟΥ</div>
+    <div class="wrap mgrid">
+      <div>
+        <div class="mcat" id="mcat"></div>
+        <div class="steps" id="steps"></div>
+        <p class="mnote">Η διαθεσιμότητα αλλάζει ανά κατάστημα.</p>
       </div>
+      <div></div>
     </div>
   </div>
 </section>
 
-<section id="roast" data-f="2">
-  <div class="stick">
-    <span class="kick" style="text-align:center">Green to gold to brown</span>
-    <h2><span class="w">Roasted</span> <span class="w gold">in</span> <span class="w">Torquay</span></h2>
-    <div class="stages" id="stages"><span>Green</span><span>Drying</span><span>Browning</span><span>First crack</span><span>Developed</span></div>
-    <div class="roastinfo">
-      <div><b>Giesen</b><span>The new, larger roaster</span></div>
-      <div><b>2</b><span>Certified Q Graders on quality</span></div>
-      <div><b id="roastpct">0%</b><span>This batch's roast</span></div>
-    </div>
-    <p class="roastnote">Keep scrolling and watch the beans roast. Every batch is cupped by Mikro's own certified Q Graders before it ships.</p>
-  </div>
-</section>
-
-<div class="marq b"><div class="t" data-dir="-1"></div></div>
-
-<section id="origins" data-f="3">
-  <div class="pin">
-    <div class="wrap head">
-      <div><span class="kick">Single origins</span><h2>Around the<br><span class="gold">world</span></h2></div>
-      <p>Five single origins, each with its own region, process and character. Drag your eye across the globe.</p>
-    </div>
-    <div class="track" id="track"></div>
-  </div>
-</section>
-
-<section id="blends" data-f="4">
-  <div class="wrap intro"><span class="kick">Mikro house blends</span><h2>Pick your<br><span class="gold">mood.</span></h2></div>
-  <div class="stack" id="stack"></div>
-</section>
-
-<section id="torquay" data-f="5">
-  <div class="stick">
-    <div class="bg" id="tbg"><img src="img/dsc.jpg" alt="Surfer riding a turquoise wave"></div>
-    <div class="txt">
-      <span class="kick">Torquay, Victoria</span>
-      <h2>Surf Coast<br><span class="gold">roasted</span></h2>
-      <p>Grab a takeaway from the Mikro kiosk at Surf City Plaza on Geelong Road, then head for the break.</p>
-    </div>
-  </div>
-</section>
-
-<section class="wrap collage" data-f="5">
-  <figure><img src="img/brand2.jpg" alt="Mikro barista holding two cups"></figure>
-  <figure><img src="img/brand1.jpg" alt="Shelves stacked with blue Mikro coffee bags"></figure>
-  <figure><img src="img/chai.jpg" alt="Bottle of Raja Chai concentrate"></figure>
-</section>
-
-<section id="impact" data-f="6">
+<section id="stores" data-f="3">
   <div class="wrap">
-    <span class="kick">Business as a force for good</span>
-    <h2>Certified<br>B Corp.</h2>
-    <div class="nums">
-      <div class="num"><b data-n="101.6" data-d="1">0</b><span>B Impact Score, certified January 2024</span></div>
-      <div class="num"><b data-n="1" data-s="%">0</b><span>Of profits to 1% for the Planet</span></div>
-      <div class="num"><b data-n="1000" data-s="+">0</b><span>Five-star customer reviews</span></div>
-      <div class="num"><b data-n="2">0</b><span>Certified Q Graders on the team</span></div>
+    <div class="head"><span class="kick">Τα καταστήματα</span><h2>Δύο <span class="t">ΜΙΚΡΑ</span><br>στη Μυτιλήνη.</h2><p>Πέρνα για καφέ στο χέρι ή κάτσε για brunch.</p></div>
+    <div class="shops">
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 01</span><h3>Γήπεδο</h3><address>Ε. Βοστάνη 1, Μυτιλήνη</address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+Roasters+%CE%95.+%CE%92%CE%BF%CF%83%CF%84%CE%AC%CE%BD%CE%B7+1+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro/" target="_blank" rel="noopener">Delivery</a></div></article>
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 02</span><h3>Επάνω Σκάλα</h3><address>Ναυμαχίας Έλλης 39, Μυτιλήνη</address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+Roasters+%CE%9D%CE%B1%CF%85%CE%BC%CE%B1%CF%87%CE%AF%CE%B1%CF%82+%CE%88%CE%BB%CE%BB%CE%B7%CF%82+39+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro2/" target="_blank" rel="noopener">Delivery</a></div></article>
     </div>
-    <div class="bars" id="bars">
-      <div><span>Mikro</span><i style="--w:100%"></i><b>101.6</b></div>
-      <div><span>Median business</span><i style="--w:50%"></i><b>50.9</b></div>
-    </div>
-    <blockquote class="quote">“It’s so good I stopped going to cafés. Now I make better coffee at home.”</blockquote>
-    <cite>Michael J., on the Little Italy blend</cite>
-    <div class="shep"><b>Mikro × Sea Shepherd</b><p>A limited-edition tote made with Sea Shepherd Australia and Emily Wright of Ahki Illustration. All profits go to Sea Shepherd's work protecting the ocean.</p></div>
   </div>
 </section>
 
-<section id="more" data-f="6">
-  <div class="wrap more">
-    <a href="https://mikro.coffee" target="_blank" rel="noopener"><div class="im"><img src="img/brand2.jpg" alt="Mikro barista" style="object-position:50% 25%"></div><div class="tx"><h3>Latte art class</h3><p>Hands-on sessions with the barista team: milk texturing, shot timing and pouring with confidence.</p></div></a>
-    <a href="https://mikro.coffee" target="_blank" rel="noopener"><div class="im"><img src="img/chai.jpg" alt="Raja Chai"></div><div class="tx"><h3>Raja &amp; Dandi chai</h3><p>Chai concentrates brewed with whole spices and loose leaf tea, hot or iced.</p></div></a>
-    <a href="https://mikro.coffee" target="_blank" rel="noopener"><div class="im"><img src="img/brand1.jpg" alt="Mikro coffee bags"></div><div class="tx"><h3>Subscribe</h3><p>Fresh roasted coffee delivered on repeat, plus brew gear, grinders and the Meraki machine.</p></div></a>
+<section id="delivery" data-f="4">
+  <div class="speed"></div>
+  <div class="stick wrap">
+    <h2>Από το ΜΙΚΡΟ<br><span class="t">στην πόρτα σου.</span></h2>
+    <p class="lead">Παράγγειλε online από το Φαγί.gr. Ο καφές σου έρχεται ζεστός, ή παγωμένος, σε Μυτιλήνη και γύρω περιοχές.</p>
+    <div class="row">
+      <a class="btn" href="https://www.fagi.gr/eshops/mikro/" target="_blank" rel="noopener">Delivery · Γήπεδο</a>
+      <a class="btn" href="https://www.fagi.gr/eshops/mikro2/" target="_blank" rel="noopener">Delivery · Επάνω Σκάλα</a>
+    </div>
+    <div class="areas" id="areas"></div>
+    <div class="combo">Για πρωινό στα γρήγορα: <b>1 τοστ + 1 φυσικός χυμός</b>, σε combo από το Γήπεδο.</div>
   </div>
 </section>
 </main>
 
-<footer id="visit" data-f="7">
+<footer id="contact" data-f="5">
   <div class="wrap">
-    <div class="fgrid">
-      <div><p class="fbig">Come say<br><span class="gold">g'day.</span></p></div>
-      <div>
-        <h4>Visit</h4>
-        <p>Mikro kiosk<br>Surf City Plaza, Geelong Road<br>Torquay, Victoria, Australia</p>
-      </div>
-      <div>
-        <h4>Follow</h4>
-        <ul>
-          <li><a href="https://mikro.coffee" target="_blank" rel="noopener">mikro.coffee</a></li>
-          <li><a href="https://www.instagram.com/mikrocoffeeroasters/" target="_blank" rel="noopener">Instagram</a></li>
-          <li><a href="https://www.facebook.com/mikrocoffeeroasters" target="_blank" rel="noopener">Facebook</a></li>
-          <li><a href="https://www.youtube.com/channel/UC-J8XNCErfzmNYpDTUMtyhw" target="_blank" rel="noopener">YouTube</a></li>
-        </ul>
-      </div>
+    <div class="fbig">
+      <h2>Τα λέμε<br><span class="t">στο ΜΙΚΡΟ.</span></h2>
+      <p>Ακολούθησέ μας για νέα, προσφορές και ό,τι καινούργιο βγαίνει από τον πάγκο.</p>
+      <div class="row"><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><a class="btn o" href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></div>
     </div>
-    <div class="legal"><span>© Mikro Coffee Roasters · Micro lot &amp; specialty coffee</span><a href="#hero">Back to top ↑</a></div>
+    <div class="fcols">
+      <div><h4>Γήπεδο</h4><p>Ε. Βοστάνη 1, Μυτιλήνη</p></div>
+      <div><h4>Επάνω Σκάλα</h4><p>Ναυμαχίας Έλλης 39, Μυτιλήνη</p></div>
+      <div><h4>Τηλέφωνο</h4><p><a href="tel:+302251025800">22510 25800</a></p></div>
+    </div>
+    <div class="legal"><span>© ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη, Λέσβος</span><a href="https://linktr.ee/mikrocoffee" target="_blank" rel="noopener">linktr.ee/mikrocoffee</a></div>
   </div>
 </footer>
 
@@ -365,239 +268,241 @@ footer{position:relative;z-index:2;min-height:100vh;display:grid;align-content:e
 <script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
 <script>
 {
-const RM = matchMedia('(prefers-reduced-motion: reduce)').matches;
-const mobile = innerWidth < 760;
-const $ = s => document.querySelector(s), $$ = s => [...document.querySelectorAll(s)];
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let mobile=innerWidth<760;
 
 /* ---------- content ---------- */
-const origins = [
-  {n:'Colombia', img:'p-colombia', tag:'Limited release', meta:'Cauca · Yellow Bourbon · 48h anaerobic, thermal shock', notes:['Guava','Mango','Passionfruit','Kiwi'], s:2.5},
-  {n:'Ethiopia', img:'p-ethiopia', meta:'Yirgacheffe, Gedeo Zone · Washed', notes:['Apricot','Stone fruit','Black tea','Bright lemon'], s:2.5},
-  {n:'Indonesia', img:'p-bali', meta:'Bali, Kintamani · Natural', notes:['Juicy cherry','Milk chocolate','Mandarin','Blackcurrant'], s:4},
-  {n:'Mexico', img:'p-mexico', tag:'Organic', meta:'San Cristóbal, Chiapas · Washed', notes:['Apple','Black tea','Jasmine'], s:3},
-  {n:'Australia', img:'p-australia', meta:'Arriga Estate, Mareeba QLD · Pulp natural', notes:['Milk chocolate','Caramel','Toasted nuts','Citrus'], s:3},
+const drinks=[
+  ['Espresso & γάλα',['Espresso','Americano','Cappuccino','Latte','Mochaccino']],
+  ['Freddo',['Freddo Espresso','Freddo Cappuccino','Freddo με φυτική κρέμα']],
+  ['Κλασικοί',['Ελληνικός','Φραπέ','Nes','Γαλλικός','Φίλτρου με γεύση']],
+  ['Σοκολάτες',['Λευκή με <em>Μαστίχα Χίου</em>','Φουντούκι','Αλατισμένη καραμέλα','Λευκή με cranberry','Φράουλα']],
+  ['Και ακόμα',['Φυσικοί χυμοί','Smoothies','Τσάι']]
 ];
-const blends = [
-  {n:'Little Italy', img:'p-italy', bg:'#f0a531', fg:'#1a1206', sub:'Brazil · Ethiopia · Mexico', p:'Bold, rich and full-bodied: Mikro’s take on classic Italian espresso, built to please a crowd.', notes:['Dark chocolate','Toasted nuts','Salted caramel']},
-  {n:'Seasonal', img:'p-seasonal', bg:'#a9cdf2', fg:'#172351', sub:'Indonesia · Nicaragua', p:'Ever-changing, following fresh arrivals and new harvests. Complex, comforting and easy to drink daily.', notes:['Swiss chocolate','Dried stone fruit','Candied almond']},
-  {n:'Best of Africa', img:'p-africa', bg:'#e39fd2', fg:'#3b0c32', sub:'Ethiopia · Washed & natural', p:'Fruity and vibrant, with wine-like undertones and gentle spice, finishing on rich chocolate.', notes:['Dried berries','Black plum','Cherry']},
-  {n:'Power', img:'p-power', bg:'#26272b', fg:'#f4f6fb', sub:'Organic Mexico · Robusta', p:'Purely designed for strength, with up to twice the caffeine of the regular Mikro blends.', notes:['Dark chocolate','Malty','Burnt caramel']},
+$('#drinks').innerHTML=drinks.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const cats=[
+  {h:'Πρωινό & brunch',w:'BRUNCH',p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
+  {h:'Σφολιατοειδή & κουλούρια',w:'ΦΟΥΡΝΟΣ',p:'Ζεστά, τραγανά, για το δρόμο.',i:['Κουλούρι «Σαμιώτης»','Σπανακόπιτα ταψιού','Χειροποίητη λουκανικόπιτα','Πεϊνιρλί','Μπουγάτσα','Κρουασάν βουτύρου','Κοτόπιτα ταψιού']},
+  {h:'Σάντουιτς & focaccia',w:'SANDO',p:'Γεμάτα, φρέσκα, ή φτιάξε το δικό σου.',i:['Focaccia Caesars','Focaccia γύρος','Club Sandwich','Αραβική πίτα κοτόπουλο','Κρουασάν σπέσιαλ','Φτιάξε το δικό σου']},
+  {h:'Burgers & fries',w:'BURGER',p:'Για όταν η πείνα είναι μεγάλη.',i:['Top Gun Burger','Hot Honey Burger','Cheese Burger','Truffle Fries','Κοτομπουκιές']},
+  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
+  {h:'Bowls & σαλάτες',w:'FRESH',p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
 ];
-const dots = s => Array.from({length:5},(_,i)=>`<i class="${s>=i+1?'f':s>i?'h':''}"></i>`).join('')+` <span>Strength ${s}/5</span>`;
-$('#track').innerHTML = origins.map(o=>`<article class="ocard">${o.tag?`<span class="tag">${o.tag}</span>`:''}<div class="im"><img src="img/${o.img}.jpg" alt="Mikro ${o.n} single origin coffee" loading="lazy"></div><div class="tx"><h3>${o.n}</h3><div class="meta">${o.meta}</div><div class="notes">${o.notes.map(x=>`<span>${x}</span>`).join('')}</div><div class="dots">${dots(o.s)}</div></div></article>`).join('');
-$('#stack').innerHTML = blends.map(b=>`<article class="bcard" style="background:${b.bg};color:${b.fg}"><div class="t"><h3>${b.n}</h3><div class="sub">${b.sub}</div><p>${b.p}</p>${b.notes.map(x=>`<span class="pill">${x}</span>`).join('')}</div><div class="img"><img src="img/${b.img}.jpg" alt="Mikro ${b.n} blend bag" loading="lazy"></div></article>`).join('');
-const mq = ['Direct trade','Certified B Corp','Roasted in Torquay','1% for the Planet','Micro lot','Specialty coffee'];
-$$('.marq .t').forEach(t=>{const h=mq.map(x=>`<span>${x}</span>`).join('');t.innerHTML=h+h+h+h});
-
-/* split hero letters */
-$$('.spl').forEach(el=>{el.innerHTML=[...el.textContent].map(c=>c===' '?' ':`<span class="ch">${c}</span>`).join('')});
-
-/* ---------- loader ---------- */
-let loaded=0; const imgs=$$('img'); const total=imgs.length;
-const tick=()=>{loaded++;$('#pct').textContent=`Roasting… ${Math.round(loaded/total*100)}%`};
-imgs.forEach(i=>i.complete?tick():(i.addEventListener('load',tick,{once:true}),i.addEventListener('error',tick,{once:true})));
-const done=()=>{$('#load').classList.add('out');intro()};
-Promise.race([Promise.all(imgs.slice(0,4).map(i=>i.complete?1:new Promise(r=>{i.onload=i.onerror=r}))),new Promise(r=>setTimeout(r,3500))]).then(()=>setTimeout(done,300));
+$('#mcat').innerHTML=cats.map((c,i)=>`<article class="${i?'':'on'}"><span class="n">${String(i+1).padStart(2,'0')} / ${String(cats.length).padStart(2,'0')}</span><h3>${c.h}</h3><p>${c.p}</p><div class="chips">${c.i.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('#steps').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${c.h.split(' ')[0]}</button>`).join('');
+$('#areas').innerHTML=['Μυτιλήνη','Παγανή','Καρά Τεπές','Άνω Χάλικας','Αλυφαντά','Βαρειά','Καγιάνι','Κράτηγος','Μόρια','Παναγιούδα','Πάμφιλα','Θερμή','Λουτρά','Πανεπιστήμιο'].map(x=>`<span>${x}</span>`).join('');
+const mq=['Freddo Espresso','Cappuccino','Ελληνικός','Φραπέ','Σοκολάτα με Μαστίχα Χίου','Pancakes','Κουλούρι Σαμιώτης'];
+$$('.marq .tr').forEach(t=>{const h=mq.map(x=>`<span>${x}</span>`).join('');t.innerHTML=h+h+h+h});
 
 /* ---------- smooth scroll ---------- */
-const hasG = window.gsap && window.ScrollTrigger;
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+if(hasG)gsap.registerPlugin(ScrollTrigger);
 let lenis=null;
-if(hasG) gsap.registerPlugin(ScrollTrigger);
-if(window.Lenis && !RM){
-  lenis=new Lenis({lerp:.085,smoothWheel:true});
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.09});
   if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
-  else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}
-}
-$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();lenis?lenis.scrollTo(t,{duration:1.6}):t.scrollIntoView({behavior:'smooth'})}));
+  else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+const go=t=>lenis?lenis.scrollTo(t,{duration:1.6}):(typeof t==='number'?scrollTo({top:t,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'}));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();go(t)}));
 
-/* ---------- cursor ---------- */
-const cur=$('#cur');let cx=innerWidth/2,cy=innerHeight/2,mx=0,my=0;
-addEventListener('pointermove',e=>{cx=e.clientX;cy=e.clientY;mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
-$$('a,.ocard,.num').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+/* cursor */
+const cur=$('#cur');let mx=0,my=0;
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+$$('a,button,.grp li,.shop').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
 
-/* ---------- 3D beans ---------- */
-const N = mobile?420:1100;
-let renderer,scene,cam,mesh,F=[],sectionMarks=[];
-const gl=$('#gl');
-const fCur={v:0},roast={v:0};
-try{
-  renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
-  renderer.setPixelRatio(Math.min(devicePixelRatio,mobile?1.5:2));
-  renderer.setSize(innerWidth,innerHeight);
-  renderer.outputEncoding=THREE.sRGBEncoding;
-  scene=new THREE.Scene();
-  scene.fog=new THREE.Fog(0x0b1230,14,42);
-  cam=new THREE.PerspectiveCamera(45,innerWidth/innerHeight,.1,100);cam.position.set(0,0,18);
+/* ---------- section marks → formation value ---------- */
+const secs=$$('[data-f]');let marks=[];
+const measure=()=>{marks=secs.map(s=>{const r=s.getBoundingClientRect(),a=r.top+scrollY;return{f:+s.dataset.f,a,b:a+r.height}})};
+const calcF=()=>{const y=scrollY+innerHeight*.5;let f=0;
+  for(const m of marks){if(y>=m.a){f=m.f;const nx=marks.find(n=>n.f>m.f);if(nx&&y<nx.a){const span=Math.min(innerHeight*.8,nx.a-m.a),into=y-(nx.a-span);if(into>0)f=m.f+(nx.f-m.f)*Math.min(1,into/span)}}}
+  return f};
+measure();addEventListener('load',measure);setTimeout(measure,1200);
+addEventListener('resize',()=>{mobile=innerWidth<760;measure()});
 
-  // bean geometry: squashed ellipsoid with a crease
-  const g=new THREE.SphereGeometry(1,28,20);const p=g.attributes.position;
-  for(let i=0;i<p.count;i++){
-    let x=p.getX(i),y=p.getY(i),z=p.getZ(i);
-    x*=.7;z*=.5;
-    if(z>0){const cr=Math.exp(-Math.pow((x+.06*Math.sin(y*3))/.11,2));z-=cr*.32*z/.5;}
-    p.setXYZ(i,x,y,z);
-  }
-  g.computeVertexNormals();
-  const m=new THREE.MeshStandardMaterial({roughness:.42,metalness:.05});
-  mesh=new THREE.InstancedMesh(g,m,N);
-  mesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
-  scene.add(mesh);
-  scene.add(new THREE.HemisphereLight(0xdfe6ff,0x1a1030,.55));
-  const key=new THREE.DirectionalLight(0xffe0b0,1.25);key.position.set(6,8,10);scene.add(key);
-  const rim=new THREE.PointLight(0x5a7dff,2.2,40);rim.position.set(-10,-4,6);scene.add(rim);
-  const gold=new THREE.PointLight(0xe0b04a,2,30);gold.position.set(8,-6,4);scene.add(gold);
+/* menu stepper */
+const menu=$('#menu'),arts=$$('#mcat article'),btns=$$('#steps button'),bgw=$('#bgword');let mi=0,mprog=0;
+const setCat=i=>{if(i===mi)return;mi=i;arts.forEach((a,k)=>a.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i));bgw.textContent=cats[i].w};
+btns.forEach(b=>b.addEventListener('click',()=>{const r=menu.getBoundingClientRect(),top=r.top+scrollY,len=r.height-innerHeight;go(top+len*((+b.dataset.i+.5)/cats.length))}));
 
-  // formations
-  const R=(a,b)=>a+Math.random()*(b-a);
-  const seeds=Array.from({length:N},()=>({r:Math.random(),a:Math.random()*Math.PI*2,b:Math.random(),c:Math.random(),s:R(.18,.34),sp:R(.3,1.6),ax:new THREE.Vector3(R(-1,1),R(-1,1),R(-1,1)).normalize(),ph:Math.random()*6.28}));
-  const sc=mobile?.62:1;
-  // 0 galaxy
-  F[0]=seeds.map((s,i)=>{const arm=i%3,r=1.2+Math.pow(s.r,.7)*9*sc,a=arm*2.094+r*.55+s.c*.6;return [Math.cos(a)*r,(s.b-.5)*1.2+ (s.c-.5)*r*.12,Math.sin(a)*r]});
-  // 1 rain cloud wide
-  F[1]=seeds.map(s=>[(s.r-.5)*30*sc,(s.b-.5)*20,(s.c-.5)*16-4]);
-  // 2 drum / vortex cylinder
-  F[2]=seeds.map((s,i)=>{const a=s.a,h=(s.b-.5)*12,rr=4.2*sc+(s.c-.5)*1.4;return [Math.cos(a)*rr,h,Math.sin(a)*rr]});
-  // 3 globe
-  F[3]=seeds.map((s,i)=>{const phi=Math.acos(1-2*(i+.5)/N),th=Math.PI*(1+Math.sqrt(5))*i,r=5*sc;return [Math.sin(phi)*Math.cos(th)*r,Math.cos(phi)*r,Math.sin(phi)*Math.sin(th)*r]});
-  // 4 cup helix / tornado
-  F[4]=seeds.map((s,i)=>{const t=i/N,a=t*Math.PI*22,r=(1+t*5)*sc;return [Math.cos(a)*r,-6+t*12,Math.sin(a)*r]});
-  // 5 wave sheet
-  const cols=Math.ceil(Math.sqrt(N*1.6));
-  F[5]=seeds.map((s,i)=>{const x=(i%cols)/cols-.5,z=Math.floor(i/cols)/(N/cols)-.5;return [x*34*sc,-3,z*22-2]});
-  // 6 scattered far (impact: quiet)
-  F[6]=seeds.map(s=>{const a=s.a,r=11+s.r*6;return [Math.cos(a)*r,(s.b-.5)*14,Math.sin(a)*r-6]});
-  // 7 MIKRO word
-  const cv=document.createElement('canvas'),W=600,H=180;cv.width=W;cv.height=H;const cx2=cv.getContext('2d');
-  cx2.fillStyle='#fff';cx2.font='900 170px "Big Shoulders Display", Impact, sans-serif';cx2.textAlign='center';cx2.textBaseline='middle';cx2.fillText('MIKRO',W/2,H/2+6);
-  const d=cx2.getImageData(0,0,W,H).data,pts=[];
-  for(let y=0;y<H;y+=3)for(let x=0;x<W;x+=3)if(d[(y*W+x)*4+3]>128)pts.push([x,y]);
-  F[7]=seeds.map((s,i)=>{if(!pts.length)return F[3][i];const q=pts[Math.floor(s.r*pts.length)];const k=(mobile?11:20)/W;return [(q[0]-W/2)*k,-(q[1]-H/2)*k+2.4,(s.c-.5)*.8]});
-  window.__F=F;
-
-  const lin=h=>new THREE.Color(h).convertSRGBToLinear();
-  const green=lin('#7f9447'),tan=lin('#c48a4c'),brown=lin('#6b3a1c'),dark=lin('#2e170b');
-  const tmpC=new THREE.Color(),M=new THREE.Matrix4(),Q=new THREE.Quaternion(),V=new THREE.Vector3(),S=new THREE.Vector3(),E=new THREE.Euler();
-  const roastColor=(t,j)=>{t=Math.min(1,Math.max(0,t+j));if(t<.4)return tmpC.copy(green).lerp(tan,t/.4);if(t<.75)return tmpC.copy(tan).lerp(brown,(t-.4)/.35);return tmpC.copy(brown).lerp(dark,(t-.75)/.25)};
-  for(let i=0;i<N;i++)mesh.setColorAt(i,green);
-
-  const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
-  let camX=0,camY=0,clock=new THREE.Clock(),lastF=-1;
-  const draw=()=>{
-    const t=clock.getElapsedTime();
-    const f=fCur.v,i0=Math.floor(f),i1=Math.min(F.length-1,i0+1),k=ease(f-i0);
-    const A=F[i0],B=F[i1];
-    const spin=t*.08;
-    for(let i=0;i<N;i++){
-      const s=seeds[i];
-      // stagger per bean so formations morph in a wave
-      let kk=Math.min(1,Math.max(0,k*1.4-s.r*.4));
-      let x=A[i][0]+(B[i][0]-A[i][0])*kk,y=A[i][1]+(B[i][1]-A[i][1])*kk,z=A[i][2]+(B[i][2]-A[i][2])*kk;
-      // per formation motion
-      const wGal=(i0===0?1-kk:0),wRain=(i0===1?1-kk:0)+(i1===1&&i0===0?kk:0),wDrum=(i0===2?1-kk:0)+(i1===2&&i0===1?kk:0),wWave=(i0===5?1-kk:0)+(i1===5&&i0===4?kk:0),wGlobe=(i0===3?1-kk:0)+(i1===3&&i0===2?kk:0);
-      if(wGal){const a=spin*1.5*wGal,c=Math.cos(a),sn=Math.sin(a);const nx=x*c-z*sn;z=x*sn+z*c;x=nx}
-      if(wRain){y+=(((y-t*1.2*s.sp)%20+30)%20-10-y)*wRain}
-      if(wDrum){const a=t*1.4*wDrum,c=Math.cos(a),sn=Math.sin(a);const nx=x*c-z*sn;z=x*sn+z*c;x=nx;y+=Math.sin(t*3+s.ph)*.25*wDrum}
-      if(wGlobe){const a=t*.35*wGlobe,c=Math.cos(a),sn=Math.sin(a);const nx=x*c-z*sn;z=x*sn+z*c;x=nx}
-      if(wWave){y+=(Math.sin(x*.35+t*1.6)*1.6+Math.cos(z*.4+t*1.1)*1.1)*wWave}
-      y+=Math.sin(t*.8+s.ph)*.12;
-      V.set(x,y,z);
-      E.set(s.ph+t*s.sp*.7,s.ph*2+t*s.sp*.5,s.ph*.5);Q.setFromEuler(E);
-      const sz=s.s*(i0===7||i1===7?(1-kk*.35*(i1===7)):1);S.set(sz,sz,sz);
-      M.compose(V,Q,S);mesh.setMatrixAt(i,M);
-      if(Math.abs(f-lastF)>.0005||i0===2)mesh.setColorAt(i,roastColor(roast.v,(s.c-.5)*.16));
-    }
-    lastF=f;
-    mesh.instanceMatrix.needsUpdate=true;if(mesh.instanceColor)mesh.instanceColor.needsUpdate=true;
-    camX+=(mx*1.6-camX)*.04;camY+=(-my*1.1-camY)*.04;
-    const tilt=[ [0,3.5,18],[0,0,18],[0,1,16],[0,1.5,17],[0,2,19],[0,6,15],[0,0,20],[0,0,17] ];
-    const c0=tilt[i0],c1=tilt[i1];
-    cam.position.set(c0[0]+(c1[0]-c0[0])*k+camX,c0[1]+(c1[1]-c0[1])*k+camY,c0[2]+(c1[2]-c0[2])*k);
-    cam.lookAt(0,i0===5?-2:0,0);
-    renderer.render(scene,cam);
-  };
-  const loop=()=>{draw();requestAnimationFrame(loop)};
-  requestAnimationFrame(loop);
-  addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
-}catch(err){gl.style.display='none'}
-
-/* scroll → formation value */
-const secs=$$('[data-f]');
-const target={f:0};
-const measure=()=>{sectionMarks=secs.map(s=>{const r=s.getBoundingClientRect(),top=r.top+scrollY;return {f:+s.dataset.f,a:top,b:top+r.height}})};
-const calcF=()=>{
-  const y=scrollY+innerHeight*.5;let f=0;
-  for(let i=0;i<sectionMarks.length;i++){const m=sectionMarks[i];if(y>=m.a){f=m.f;const nx=sectionMarks.find(n=>n.f>m.f);if(nx&&y<nx.a){const span=Math.min(innerHeight*.9,nx.a-m.a);const into=y-(nx.a-span);if(into>0)f=m.f+(nx.f-m.f)*Math.min(1,into/span)}}}
-  return f;
-};
-measure();addEventListener('resize',measure);addEventListener('load',measure);setTimeout(measure,1500);
-const roastSec=$('#roast'),stages=$$('#stages span'),rp=$('#roastpct'),bar=$('#bar');
-const onScroll=()=>{
-  target.f=calcF();
-  const r=roastSec.getBoundingClientRect();
-  const rr=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
-  const after=r.bottom<innerHeight;
-  roast.v=after?1:rr;
-  rp.textContent=Math.round(roast.v*100)+'%';
-  stages.forEach((s,i)=>s.classList.toggle('on',Math.min(4,Math.floor(roast.v*4.999))===i));
-  bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`;
-};
+const st={f:0,fs:0};const bar=$('#bar');
+const dly=document.querySelector('#delivery');
+const onScroll=()=>{st.f=calcF();{const r=dly.getBoundingClientRect();document.body.classList.toggle('dark',r.top<innerHeight*.5&&r.bottom>innerHeight*.5)}
+  const r=menu.getBoundingClientRect();mprog=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  setCat(Math.min(cats.length-1,Math.floor(mprog*cats.length)));
+  bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`};
 addEventListener('scroll',onScroll,{passive:true});onScroll();
-(function ease(){fCur.v+=(target.f-fCur.v)*.06;cur.style.left=cx+'px';cur.style.top=cy+'px';requestAnimationFrame(ease)})();
 
-/* ---------- GSAP choreography ---------- */
-function intro(){
-  if(!hasG||RM)return;
-  gsap.from('#hero .ch',{yPercent:120,rotate:12,opacity:0,stagger:.035,duration:1.1,ease:'expo.out',delay:.2});
-  gsap.from('.hero-row>*',{y:40,opacity:0,stagger:.12,duration:1,delay:.8,ease:'power3.out'});
-  gsap.from('nav',{y:-60,opacity:0,duration:1,delay:.5});
-}
+/* ---------- 3D: the ΜΙΚΡΟ cup ---------- */
+const gl=$('#gl');
+let ok=false;
+try{
+const renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=false;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);cam.position.set(0,0,12.5);
+
+/* cup texture */
+const TW=2048,TH=1024,tc=document.createElement('canvas');tc.width=TW;tc.height=TH;const g=tc.getContext('2d');
+const TEAL='#2fa3b6',DEEP='#1f7f90';
+const drawLogo=(cx,cy,s,col)=>{g.save();g.translate(cx,cy);g.scale(s,s);g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(-42,50);g.lineTo(-42,-58);g.lineTo(-2,24);g.moveTo(42,50);g.lineTo(42,-58);g.lineTo(2,24);g.stroke();
+  g.beginPath();g.arc(0,37,12,0,Math.PI*2);g.stroke();g.restore()};
+const paintCup=()=>{
+  g.fillStyle='#fff';g.fillRect(0,0,TW,TH);
+  const n=44,w=TW/n;g.fillStyle=TEAL;for(let i=0;i<n;i+=2)g.fillRect(i*w,0,w,TH);
+  // two labels (front/back)
+  [TW*.25,TW*.75].forEach(cx=>{
+    const lw=TW*.2,lh=TH*.62,cy=TH*.5;
+    g.fillStyle='#fff';g.beginPath();g.ellipse(cx,cy,lw/2+28,lh/2+30,0,0,Math.PI*2);g.fill();
+    g.setLineDash([16,12]);g.strokeStyle=DEEP;g.lineWidth=4;g.beginPath();g.ellipse(cx,cy,lw/2+10,lh/2+12,0,0,Math.PI*2);g.stroke();g.setLineDash([]);
+    drawLogo(cx,cy-40,2.15,DEEP);
+    g.fillStyle=DEEP;g.textAlign='center';g.textBaseline='middle';
+    g.font='500 64px "Advent Pro", "Commissioner", sans-serif';
+    if(g.letterSpacing!==undefined)g.letterSpacing='22px';
+    g.fillText('ΜΙΚΡΟ',cx+11,cy+150);
+    if(g.letterSpacing!==undefined)g.letterSpacing='4px';
+    g.font='600 30px "Commissioner", sans-serif';g.fillText('COFFEE ROASTERS',cx+2,cy+204);
+  });
+};
+paintCup();
+const cupTex=new THREE.CanvasTexture(tc);cupTex.encoding=THREE.sRGBEncoding;cupTex.anisotropy=8;
+
+/* foam texture */
+const fc=document.createElement('canvas');fc.width=fc.height=512;const f=fc.getContext('2d');
+const rg=f.createRadialGradient(256,256,20,256,256,256);rg.addColorStop(0,'#e8c99b');rg.addColorStop(.55,'#d9a66a');rg.addColorStop(.85,'#b8773d');rg.addColorStop(1,'#7a4a26');
+f.fillStyle=rg;f.fillRect(0,0,512,512);
+for(let i=0;i<2600;i++){const a=Math.random()*6.28,r=Math.pow(Math.random(),.8)*200;f.fillStyle=`rgba(${50+Math.random()*30|0},${22+Math.random()*15|0},12,${.25+Math.random()*.6})`;f.beginPath();f.arc(256+Math.cos(a)*r,256+Math.sin(a)*r*0.95,Math.random()*4+1,0,6.28);f.fill()}
+for(let i=0;i<300;i++){f.fillStyle='rgba(255,245,225,.35)';f.beginPath();f.arc(Math.random()*512,Math.random()*512,Math.random()*3,0,6.28);f.fill()}
+const foamTex=new THREE.CanvasTexture(fc);foamTex.encoding=THREE.sRGBEncoding;
+
+/* cup geometry */
+const H=2.7,R0=.78,R1=1.08;
+const side=new THREE.CylinderGeometry(R1,R0,H,96,1,true);
+const matSide=new THREE.MeshStandardMaterial({map:cupTex,roughness:.55,metalness:0});
+const matIn=new THREE.MeshStandardMaterial({color:0xf3ede2,roughness:.9,side:THREE.BackSide});
+const matRim=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+const makeCup=()=>{
+  const grp=new THREE.Group();
+  const s=new THREE.Mesh(side,matSide);grp.add(s);
+  const inn=new THREE.Mesh(new THREE.CylinderGeometry(R1-.02,R0-.02,H-.02,64,1,true),matIn);grp.add(inn);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R1,.045,14,96),matRim);rim.rotation.x=Math.PI/2;rim.position.y=H/2;grp.add(rim);
+  const bot=new THREE.Mesh(new THREE.CircleGeometry(R0,48),matRim);bot.rotation.x=Math.PI/2;bot.position.y=-H/2;grp.add(bot);
+  const foam=new THREE.Mesh(new THREE.CircleGeometry(R1-.08,64),new THREE.MeshStandardMaterial({map:foamTex,roughness:.85}));foam.rotation.x=-Math.PI/2;foam.position.y=H/2-.2;grp.add(foam);
+  return grp};
+const cupA=makeCup(),cupB=makeCup();scene.add(cupA);scene.add(cupB);cupB.visible=false;
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xffffff,0x8fb9c0,.85));
+const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,6,8);scene.add(key);
+const fill=new THREE.DirectionalLight(0xbfeaf2,.45);fill.position.set(-6,-2,4);scene.add(fill);
+const back=new THREE.DirectionalLight(0xffe2bd,.6);back.position.set(0,4,-6);scene.add(back);
+
+/* coffee beans */
+const NB=mobile?140:260;
+const bg=new THREE.SphereGeometry(1,20,14);{const p=bg.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i)*.7,y=p.getY(i),z=p.getZ(i)*.5;if(z>0)z-=Math.exp(-Math.pow((x+.05*Math.sin(y*3))/.11,2))*.32*z/.5;p.setXYZ(i,x,y,z)}bg.computeVertexNormals()}
+const beans=new THREE.InstancedMesh(bg,new THREE.MeshStandardMaterial({roughness:.38}),NB);scene.add(beans);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();const bc=[lin('#5a321b'),lin('#6e3e20'),lin('#3d2214'),lin('#7a4826')];
+const seeds=Array.from({length:NB},(_,i)=>({r:Math.random(),a:Math.random()*6.283,b:Math.random(),c:Math.random(),s:.07+Math.random()*.06,sp:.4+Math.random()*1.4,ph:Math.random()*6.28}));
+seeds.forEach((s,i)=>beans.setColorAt(i,bc[i%4]));
+
+/* steam */
+const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');const sr=sg.createRadialGradient(64,64,0,64,64,64);sr.addColorStop(0,'rgba(255,255,255,.9)');sr.addColorStop(1,'rgba(255,255,255,0)');sg.fillStyle=sr;sg.fillRect(0,0,128,128);
+const steamTex=new THREE.CanvasTexture(sc);const steam=[];
+for(let i=0;i<22;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0,color:0xcfe6ea}));m.userData={o:Math.random(),x:(Math.random()-.5)*.8,z:(Math.random()-.5)*.8};scene.add(m);steam.push(m)}
+
+/* keyframes: x,y,z, rx,ry,rz, scale, twin */
+const KD=[
+  {x:3.3,y:-.25,z:0,rx:.18,ry:0,rz:-.08,s:1.05,tw:0},
+  {x:-3.3,y:-.1,z:.4,rx:.75,ry:2.2,rz:.25,s:1.0,tw:0},
+  {x:3.2,y:-.2,z:0,rx:.15,ry:6.28,rz:-.12,s:1.05,tw:0},
+  {x:-3.1,y:-.9,z:-1,rx:.12,ry:9.4,rz:.05,s:.75,tw:1},
+  {x:3.9,y:-1.5,z:1,rx:.35,ry:12.5,rz:-.5,s:.7,tw:0},
+  {x:0,y:.2,z:-1,rx:1.05,ry:15.7,rz:0,s:1.05,tw:0}];
+const KM=[
+  {x:0,y:1.35,z:-1,rx:.2,ry:0,rz:-.06,s:.82,tw:0},
+  {x:.55,y:2.0,z:-2.5,rx:.7,ry:2.2,rz:.2,s:.7,tw:0},
+  {x:0,y:1.9,z:-2.5,rx:.15,ry:6.28,rz:-.1,s:.7,tw:0},
+  {x:-.85,y:.1,z:-2,rx:.12,ry:9.4,rz:.05,s:.55,tw:1},
+  {x:.95,y:-2.6,z:-1.5,rx:.35,ry:12.5,rz:-.5,s:.5,tw:0},
+  {x:0,y:1.6,z:-1,rx:1.05,ry:15.7,rz:0,s:.8,tw:0}];
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const L=(a,b,k)=>a+(b-a)*k;
+/* bean formations relative to cup centre (cx,cy) */
+const form=(n,s,i,t,C,C2)=>{
+  switch(n){
+    case 0:{const a=s.a+t*.35*(1+s.r*.4),r=2.1+s.r*1.4;return[C.x+Math.cos(a)*r,C.y+Math.sin(a*2+s.ph)*.25+(s.b-.5)*.6,C.z+Math.sin(a)*r*.55]}
+    case 1:{return[(s.r-.5)*14,((s.b*8-t*.6*s.sp)%8+8)%8-4,(s.c-.5)*6-2]}
+    case 2:{const h=(s.b*5+t*.5*s.sp)%5,a=s.a+t*1.6+h*1.4,r=1.4+h*.45;return[C.x+Math.cos(a)*r,C.y-2.2+h,C.z+Math.sin(a)*r]}
+    case 3:{const P=i%2?C2:C,a=s.a+t*.8,r=1.5+s.r*.6;return[P.x+Math.cos(a)*r,P.y+(s.b-.5)*.8,P.z+Math.sin(a)*r*.5]}
+    case 4:{const x=((s.r*22+t*9*s.sp)%22)-11;return[x,(s.b-.5)*6,(s.c-.5)*3-1]}
+    default:{const y=((s.b*7-t*1.4*s.sp)%7+7)%7;const k=Math.min(1,y/7);return[C.x+(s.r-.5)*4*k,C.y+.8+y*.9,C.z+(s.c-.5)*2.5*k]}
+  }};
+
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3(),top=new THREE.Vector3();
+const clock=new THREE.Clock();let fs=0,camX=0,camY=0,spinX=0;
+const C={x:0,y:0,z:0},C2={x:0,y:0,z:0};
+const frame=()=>{
+  const t=clock.getElapsedTime();
+  fs+=(st.f-fs)*.07;
+  const K=mobile?KM:KD;const i0=Math.min(K.length-1,Math.floor(fs)),i1=Math.min(K.length-1,i0+1),k=ease(fs-i0),A=K[i0],B=K[i1];
+  const p=key=>L(A[key],B[key],k);
+  let ry=p('ry');if(i0===2&&i1===2)ry+=0;
+  const menuSpin=(fs>1.5&&fs<2.6)?mprog*Math.PI*4:0;
+  spinX+=(menuSpin-spinX)*.08;
+  const bob=Math.sin(t*1.2)*.06;
+  cupA.position.set(p('x')+camX*.15,p('y')+bob,p('z'));
+  cupA.rotation.set(p('rx')+my*.08,ry+t*.25+spinX,p('rz')+mx*.05);
+  const sc=p('s');cupA.scale.setScalar(sc);
+  const tw=p('tw');
+  cupB.visible=tw>.02;
+  if(cupB.visible){cupB.position.set(L(cupA.position.x,-cupA.position.x,tw),cupA.position.y+(mobile?-.0:0),cupA.position.z);cupB.rotation.set(cupA.rotation.x,-cupA.rotation.y+1.2,-cupA.rotation.z);cupB.scale.setScalar(sc*tw)}
+  C.x=cupA.position.x;C.y=cupA.position.y;C.z=cupA.position.z;C2.x=cupB.position.x;C2.y=cupB.position.y;C2.z=cupB.position.z;
+  // beans
+  for(let i=0;i<NB;i++){const s=seeds[i];
+    const kk=Math.min(1,Math.max(0,k*1.5-s.r*.5));
+    const a=form(i0,s,i,t,C,C2),b=form(i1,s,i,t,C,C2);
+    V.set(L(a[0],b[0],kk),L(a[1],b[1],kk),L(a[2],b[2],kk));
+    E.set(s.ph+t*s.sp,s.ph*2+t*s.sp*.6,s.ph);Q.setFromEuler(E);
+    const z=(mobile?.8:1)*s.s*(i0===3&&i%2&&tw<.5?tw*2:1);S.set(z,z,z);
+    M.compose(V,Q,S);beans.setMatrixAt(i,M)}
+  beans.instanceMatrix.needsUpdate=true;
+  // steam from cup top
+  top.set(0,H/2,0);cupA.localToWorld(top);
+  steam.forEach(m=>{const u=(t*.18+m.userData.o)%1;m.position.set(top.x+m.userData.x*sc+Math.sin(t+u*6)*.15,top.y+u*2.2*sc,top.z+m.userData.z*sc);const z=(.5+u*1.4)*sc;m.scale.set(z,z,z);m.material.opacity=Math.sin(u*Math.PI)*.32*(1-Math.min(1,Math.abs(cupA.rotation.x)*.6))});
+  camX+=(mx*.5-camX)*.05;camY+=(-my*.3-camY)*.05;
+  cam.position.set(camX,camY,12.5);cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame)};
+requestAnimationFrame(frame);ok=true;
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+if(document.fonts)document.fonts.ready.then(()=>{paintCup();cupTex.needsUpdate=true});
+}catch(e){gl.style.display='none'}
+
+/* ---------- loader ---------- */
+const done=()=>{$('#load').classList.add('out');intro()};
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(done,500));
+
+/* ---------- GSAP ---------- */
+function intro(){if(!hasG||RM)return;
+  gsap.from('#hero h1 .in',{yPercent:110,rotate:6,stagger:.09,duration:1.1,ease:'expo.out'});
+  gsap.from('#hero .kick,#hero .lead,#hero .row,#hero .where',{y:30,opacity:0,stagger:.1,duration:.9,delay:.4,ease:'power3.out'});
+  gsap.from('nav',{y:-80,opacity:0,duration:1,delay:.3,ease:'power3.out'})}
 if(hasG&&!RM){
-  // hero letters scatter on scroll
-  gsap.to('#hero .ch',{yPercent:(i)=>-60-(i%5)*40,rotate:(i)=>(i%2?1:-1)*(10+i*3),opacity:0,ease:'none',stagger:{each:.01,from:'random'},scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 30%',scrub:true}});
-  // marquees with velocity
-  $$('.marq .t').forEach(t=>{const dir=+t.dataset.dir;const tw=gsap.to(t,{xPercent:-25*dir,repeat:-1,duration:18,ease:'none'});if(dir<0)gsap.set(t,{xPercent:-25});
-    ScrollTrigger.create({onUpdate:self=>{const v=self.getVelocity()/400;gsap.to(tw,{timeScale:dir*(1+Math.abs(v))*Math.sign(v||1),duration:.3,overwrite:true})}})});
-  // image reveals
-  $$('.reveal').forEach(r=>{gsap.to(r,{clipPath:'inset(0% 0% 0% 0% round 30px)',ease:'none',scrollTrigger:{trigger:r,start:'top 90%',end:'center center',scrub:1}});gsap.to(r.querySelector('img'),{scale:1,ease:'none',scrollTrigger:{trigger:r,start:'top bottom',end:'bottom top',scrub:true}})});
-  // text rise
-  $$('#farm h2,#farm p,#farm .farmer,#farm .card,#blends .intro>*,#impact h2,#origins .head>*').forEach(el=>gsap.from(el,{y:70,opacity:0,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  // roast title words
-  gsap.from('#roast h2 .w',{scale:3,opacity:0,filter:'blur(20px)',stagger:.15,ease:'power2.out',scrollTrigger:{trigger:'#roast',start:'top 70%',end:'top top',scrub:1}});
-  gsap.to('#roast h2',{letterSpacing:'.06em',ease:'none',scrollTrigger:{trigger:'#roast',start:'top top',end:'bottom bottom',scrub:true}});
-  // horizontal origins
-  if(!mobile){
-    const track=$('#track');
-    const dist=()=>track.scrollWidth-innerWidth+40;
-    gsap.to(track,{x:()=>-dist(),ease:'none',scrollTrigger:{trigger:'#origins',start:'top top',end:()=>'+='+dist()*1.2,pin:'#origins .pin',scrub:1,invalidateOnRefresh:true,onRefresh:measure}});
-    gsap.from('.ocard',{rotateY:-35,rotateZ:4,y:80,opacity:0,stagger:.1,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'#origins',start:'top 60%'}});
-  }
-  // 3D tilt
-  $$('.ocard').forEach(c=>{c.addEventListener('pointermove',e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;c.style.transform=`perspective(900px) rotateY(${x*18}deg) rotateX(${-y*18}deg) scale(1.03)`});c.addEventListener('pointerleave',()=>c.style.transform='')});
-  // blend stack shrink
-  const cards=$$('.bcard');
-  cards.forEach((c,i)=>{if(i===cards.length-1)return;gsap.to(c,{scale:.88,rotate:i%2?2:-2,filter:'brightness(.6)',ease:'none',scrollTrigger:{trigger:cards[i+1],start:'top bottom',end:'top '+(innerHeight*.15),scrub:true}})});
-  cards.forEach(c=>gsap.from(c.querySelector('h3'),{xPercent:-30,opacity:0,ease:'none',scrollTrigger:{trigger:c,start:'top 95%',end:'top 30%',scrub:true}}));
-  // torquay zoom
-  gsap.timeline({scrollTrigger:{trigger:'#torquay',start:'top top',end:'bottom bottom',scrub:1}})
-    .to('#tbg',{clipPath:'inset(0% 0% 0% 0% round 0px)',ease:'none'},0)
-    .to('#tbg img',{scale:1,ease:'none'},0)
-    .from('#torquay .txt',{scale:.6,opacity:0,ease:'power2.out',duration:.6},0.15);
-  // collage parallax
-  $$('.collage figure').forEach((f,i)=>gsap.fromTo(f.querySelector('img'),{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}}));
-  gsap.from('.collage figure',{y:120,rotate:(i)=>[-6,4,-3][i],opacity:0,stagger:.12,duration:1.2,ease:'power3.out',scrollTrigger:{trigger:'.collage',start:'top 85%'}});
-  // impact
-  gsap.from('.num',{y:80,opacity:0,stagger:.1,duration:1,ease:'back.out(1.6)',scrollTrigger:{trigger:'.nums',start:'top 85%'}});
-  gsap.from('.more a',{y:80,opacity:0,stagger:.12,duration:1,ease:'power3.out',scrollTrigger:{trigger:'.more',start:'top 88%'}});
-  gsap.from('.quote',{opacity:0,y:40,duration:1.2,scrollTrigger:{trigger:'.quote',start:'top 85%'}});
-  gsap.from('.fgrid>*',{y:60,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:'.fgrid',start:'top 90%'}});
+  gsap.to('#hero h1 .in',{yPercent:-60,opacity:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 20%',scrub:true}});
+  $$('.marq .tr').forEach(t=>{const d=+t.dataset.d;if(d<0)gsap.set(t,{xPercent:-25});const tw=gsap.to(t,{xPercent:d>0?-25:0,repeat:-1,duration:20,ease:'none'});
+    ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity()/300;gsap.to(tw,{timeScale:(1+Math.abs(v))*(v<0?-1:1),duration:.3,overwrite:true})}})});
+  $$('.grp').forEach(g=>gsap.from(g.querySelectorAll('li'),{y:50,opacity:0,rotate:4,stagger:.05,duration:.8,ease:'back.out(1.7)',scrollTrigger:{trigger:g,start:'top 85%'}}));
+  $$('#coffee h2,#stores .head>*').forEach(el=>gsap.from(el,{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+  gsap.from('.shop',{y:120,rotate:(i)=>i?4:-4,opacity:0,stagger:.15,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.shops',start:'top 85%'}});
+  gsap.from('#delivery h2',{scale:.6,opacity:0,ease:'none',scrollTrigger:{trigger:'#delivery',start:'top 80%',end:'top 10%',scrub:1}});
+  gsap.to('.speed',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#delivery',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.areas span',{y:30,opacity:0,stagger:.03,duration:.6,scrollTrigger:{trigger:'.areas',start:'top 90%'}});
+  gsap.from('.fbig>*',{y:60,opacity:0,stagger:.12,duration:1,scrollTrigger:{trigger:'.fbig',start:'top 85%'}});
   ScrollTrigger.addEventListener('refresh',measure);
 }
-/* counters + bars (work without GSAP too) */
-const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;io.unobserve(e.target);
-  if(e.target.id==='bars'){e.target.classList.add('go');return}
-  const el=e.target,n=+el.dataset.n,dcm=+(el.dataset.d||0),suf=el.dataset.s||'';const t0=performance.now();
-  const step=now=>{const p=Math.min(1,(now-t0)/1600),v=n*(1-Math.pow(1-p,4));el.textContent=(dcm?v.toFixed(dcm):Math.round(v).toLocaleString('en'))+suf;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)}),{threshold:.4});
-$$('.num b').forEach(b=>io.observe(b));io.observe($('#bars'));
 }
 </script>
 </body>
