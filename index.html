@@ -119,6 +119,17 @@ nav ul a:hover{color:var(--teal)}
 .mnote{font-size:13px;color:var(--mute);margin-top:18px}
 @media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcat{min-height:76svh;background:rgba(251,248,242,.9);border-radius:28px;padding:22px}.mcat article{inset:22px}}
 
+/* instagram */
+#insta{padding:clamp(90px,14vh,160px) 0 clamp(60px,10vh,120px)}
+#insta .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.ig figure{margin:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(15,85,96,.16)}
+.ig figure:nth-child(even){margin-top:70px}
+.ig .im{overflow:hidden;aspect-ratio:3/4}
+.ig img{width:100%;height:115%;object-fit:cover;display:block}
+.ig figcaption{padding:14px 16px 18px;font-size:14.5px;line-height:1.45}
+.ig figcaption b{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}
+@media(max-width:860px){.ig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ig figure:nth-child(even){margin-top:40px}}
 /* stores */
 #stores{padding:clamp(90px,14vh,160px) 0}
 #stores .head{text-align:center;margin:0 auto 46vh}
@@ -232,11 +243,23 @@ footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
   </div>
 </section>
 
+<section id="insta" data-f="2">
+  <div class="wrap">
+    <div class="head"><div><span class="kick">Από το Instagram μας</span><h2>Στο χέρι,<br><span class="t">στο ΜΙΚΡΟ.</span></h2></div><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Ακολούθησε @mikrocoffee</a></div>
+    <div class="ig">
+      <figure><div class="im"><img src="img/ig-sando.jpg" alt="Sando Scrambled Eggs σε χάρτινο κουτί" loading="lazy"></div><figcaption><b>Sando Scrambled Eggs</b>Ξεκίνα τη μέρα σου με το Sando Scrambled Eggs.</figcaption></figure>
+      <figure><div class="im"><img src="img/ig-bowl.jpg" alt="Healthy Bowl με γιαούρτι, φρούτα και ξηρούς καρπούς" loading="lazy"></div><figcaption><b>Healthy Bowl</b>Είναι εδώ για να δώσει ενέργεια στη μέρα σου.</figcaption></figure>
+      <figure><div class="im"><img src="img/ig-choco.jpg" alt="Χειροποίητη σοκολατόπιτα με λευκή σοκολάτα" loading="lazy"></div><figcaption><b>Σοκολατόπιτα</b>Εσύ δοκίμασες τη χειροποίητη σοκολατόπιτά μας;</figcaption></figure>
+      <figure><div class="im"><img src="img/ig-pancakes.jpg" alt="Pancakes σε μπολ με σοκολάτα και πουράκια" loading="lazy"></div><figcaption><b>Pancakes</b>Φτιάξε τα δικά σου pancakes, όπως τα θέλεις.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
 <section id="stores" data-f="3">
   <div class="wrap">
     <div class="head"><span class="kick">Τα καταστήματα</span><h2>Δύο <span class="t">ΜΙΚΡΑ</span><br>στη Μυτιλήνη.</h2><p>Πέρνα για καφέ στο χέρι ή κάτσε για brunch.</p></div>
     <div class="shops">
-      <article class="shop"><span class="lbl">ΜΙΚΡΟ 01</span><h3>Γήπεδο</h3><address>Ε. Βοστάνη 1, Μυτιλήνη</address>
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 01</span><h3>Γήπεδο</h3><address>Ε. Βοστάνη 1, Μυτιλήνη<br><a href="tel:+302251025800">22510 25800</a></address>
         <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+Roasters+%CE%95.+%CE%92%CE%BF%CF%83%CF%84%CE%AC%CE%BD%CE%B7+1+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro/" target="_blank" rel="noopener">Delivery</a></div></article>
       <article class="shop"><span class="lbl">ΜΙΚΡΟ 02</span><h3>Επάνω Σκάλα</h3><address>Ναυμαχίας Έλλης 39, Μυτιλήνη</address>
         <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+Roasters+%CE%9D%CE%B1%CF%85%CE%BC%CE%B1%CF%87%CE%AF%CE%B1%CF%82+%CE%88%CE%BB%CE%BB%CE%B7%CF%82+39+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro2/" target="_blank" rel="noopener">Delivery</a></div></article>
@@ -268,9 +291,9 @@ footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
       <div class="row"><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><a class="btn o" href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></div>
     </div>
     <div class="fcols">
-      <div><h4>Γήπεδο</h4><p>Ε. Βοστάνη 1, Μυτιλήνη</p></div>
+      <div><h4>Γήπεδο</h4><p>Ε. Βοστάνη 1, Μυτιλήνη<br>Τηλ. <a href="tel:+302251025800">22510 25800</a></p></div>
       <div><h4>Επάνω Σκάλα</h4><p>Ναυμαχίας Έλλης 39, Μυτιλήνη</p></div>
-      <div><h4>Τηλέφωνο</h4><p><a href="tel:+302251025800">22510 25800</a></p></div>
+      <div><h4>Social</h4><p><a href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><br><a href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></p></div>
     </div>
     <div class="legal"><span>© ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη, Λέσβος</span><a href="https://linktr.ee/mikrocoffee" target="_blank" rel="noopener">linktr.ee/mikrocoffee</a></div>
   </div>
@@ -297,12 +320,12 @@ const drinks=[
 $('#drinks').innerHTML=drinks.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
 
 const cats=[
-  {h:'Πρωινό & brunch',w:'BRUNCH',ph:'brunch',pc:['Egg Benedict', 'French Toast', 'Healthy Bagel'],p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
+  {h:'Πρωινό & brunch',w:'BRUNCH',ph:'brunch',pc:['Sando Scrambled Eggs', 'French Toast', 'Healthy Bagel'],p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
   {h:'Σφολιατοειδή & κουλούρια',w:'ΦΟΥΡΝΟΣ',ph:'bake',pc:['Κουλούρι «Σαμιώτης»', 'Σπανακόπιτα ταψιού', 'Κρουασάν βουτύρου'],p:'Ζεστά, τραγανά, για το δρόμο.',i:['Κουλούρι «Σαμιώτης»','Σπανακόπιτα ταψιού','Χειροποίητη λουκανικόπιτα','Πεϊνιρλί','Μπουγάτσα','Κρουασάν βουτύρου','Κοτόπιτα ταψιού']},
   {h:'Σάντουιτς & focaccia',w:'SANDO',ph:'sando',pc:['Focaccia Caesars', 'Club Sandwich', 'Αραβική πίτα'],p:'Γεμάτα, φρέσκα, ή φτιάξε το δικό σου.',i:['Focaccia Caesars','Focaccia γύρος','Club Sandwich','Αραβική πίτα κοτόπουλο','Κρουασάν σπέσιαλ','Φτιάξε το δικό σου']},
   {h:'Burgers & fries',w:'BURGER',ph:'burger',pc:['Top Gun Burger', 'Hot Honey Burger', 'Truffle Fries'],p:'Για όταν η πείνα είναι μεγάλη.',i:['Top Gun Burger','Hot Honey Burger','Cheese Burger','Truffle Fries','Κοτομπουκιές']},
-  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',ph:'sweet',pc:['Pancakes', 'Γλυκό pancake', 'Vaflaki'],p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
-  {h:'Bowls & σαλάτες',w:'FRESH',ph:'fresh',pc:['Energy Bowl', 'ΜΙΚΡΟ Salad', 'Caesar Salad'],p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
+  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',ph:'sweet',pc:['Pancakes', 'Σοκολατόπιτα', 'Vaflaki'],p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Χειροποίητη σοκολατόπιτα','Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
+  {h:'Bowls & σαλάτες',w:'FRESH',ph:'fresh',pc:['Healthy Bowl', 'ΜΙΚΡΟ Salad', 'Caesar Salad'],p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Healthy Bowl','Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
 ];
 $('#mcat').innerHTML=cats.map((c,i)=>`<article class="${i?'':'on'}"><span class="n">${String(i+1).padStart(2,'0')} / ${String(cats.length).padStart(2,'0')}</span><h3>${c.h}</h3><p>${c.p}</p><div class="mph">${c.pc.map((x,k)=>`<figure style="--r:${[-3,2,-1.5][k]}deg"><img src="img/${c.ph}-${k+1}.jpg" alt="${x}" loading="lazy"><figcaption>${x}</figcaption></figure>`).join('')}</div><div class="chips">${c.i.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
 $('#steps').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${c.h.split(' ')[0]}</button>`).join('');
@@ -512,6 +535,9 @@ if(hasG&&!RM){
   gsap.to('.speed',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#delivery',start:'top bottom',end:'bottom top',scrub:true}});
   gsap.from('.areas span',{y:30,opacity:0,stagger:.03,duration:.6,scrollTrigger:{trigger:'.areas',start:'top 90%'}});
   gsap.from('.fbig>*',{y:60,opacity:0,stagger:.12,duration:1,scrollTrigger:{trigger:'.fbig',start:'top 85%'}});
+  $$('.ig figure').forEach((f,i)=>{gsap.from(f,{y:140,rotate:[-6,4,-4,6][i],opacity:0,duration:1.1,ease:'power3.out',delay:i*.08,scrollTrigger:{trigger:'.ig',start:'top 85%'}});
+    gsap.fromTo(f.querySelector('img'),{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})});
+  gsap.from('#insta .head>*',{y:60,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:'#insta',start:'top 85%'}});
   ScrollTrigger.addEventListener('refresh',measure);
 }
 }
