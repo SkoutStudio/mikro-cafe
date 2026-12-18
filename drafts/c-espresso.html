@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ΜΙΚΡΟ · Προσχέδιο Γ · Espresso</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+Display:ital,wght@0,300;1,300;1,500&family=Manrope:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#17110d;--ink:#efe6d8;--mute:#a8988a;--crema:#d38a3a;--line:rgba(239,230,216,.14)}
+*{box-sizing:border-box;min-width:0}
+html{overflow-x:clip}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 Manrope,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit;text-decoration:none}
+.serif{font-family:"Noto Serif Display",Georgia,serif;font-weight:300}
+.wrap{max-width:1360px;margin:0 auto;padding:0 clamp(18px,4vw,56px)}
+.lab{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+
+header.top{position:fixed;inset:0 0 auto;z-index:20;mix-blend-mode:difference}
+header.top .wrap{display:flex;justify-content:space-between;align-items:center;height:76px}
+header.top img{height:42px}
+header.top nav{display:flex;gap:28px;font-size:14px}
+
+.hero{height:100svh;position:relative;overflow:hidden;display:grid;align-items:end}
+.hero .ph{position:absolute;inset:0}
+.hero .ph img{width:100%;height:100%;object-fit:cover;object-position:50% 40%;filter:brightness(.55) saturate(.9);transform:scale(1.08);animation:z 9s ease-out forwards}
+@keyframes z{to{transform:scale(1)}}
+.hero .ph::after{content:"";position:absolute;inset:0;background:linear-gradient(to top,var(--bg) 4%,transparent 55%)}
+.hero .wrap{position:relative;padding-bottom:7vh;width:100%}
+.hero h1{font-size:clamp(56px,10vw,168px);line-height:.92;margin:0;letter-spacing:-.02em}
+.hero h1 i{color:var(--crema)}
+.hero .row{display:flex;justify-content:space-between;align-items:end;gap:20px;margin-top:28px;flex-wrap:wrap}
+.hero .row p{max-width:40ch;margin:0;color:var(--mute)}
+.cta{display:inline-block;border-bottom:1px solid var(--crema);padding:4px 0;color:var(--crema);font-weight:600}
+
+section,section.wrap{padding-top:clamp(90px,15vh,170px);padding-bottom:clamp(90px,15vh,170px)}
+.lede{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,2fr);gap:40px}
+.lede p.serif{font-size:clamp(30px,3.6vw,54px);line-height:1.15;margin:0}
+.lede p.serif i{color:var(--crema)}
+
+.strip{display:flex;gap:18px;overflow-x:auto;scroll-snap-type:x mandatory;padding:0 clamp(18px,4vw,56px) 20px;scrollbar-width:thin;scroll-padding-inline:clamp(18px,4vw,56px);scrollbar-color:var(--crema) transparent}
+.strip figure{flex:0 0 clamp(260px,30vw,420px);margin:0;scroll-snap-align:start}
+.strip img{width:100%;aspect-ratio:4/5;object-fit:cover;display:block}
+.strip figcaption{display:flex;justify-content:space-between;padding-top:12px;font-size:14px;color:var(--mute)}
+.strip figcaption b{color:var(--ink);font-weight:600}
+.head{display:flex;justify-content:space-between;align-items:end;margin-bottom:36px;gap:20px}
+.head h2{font-size:clamp(40px,5.5vw,84px);margin:0;line-height:1}
+.head h2 i{color:var(--crema)}
+
+.menu ol{list-style:none;margin:0;padding:0;border-top:1px solid var(--line);counter-reset:m}
+.menu li{border-bottom:1px solid var(--line);display:grid;grid-template-columns:70px minmax(0,1fr) minmax(0,1.3fr);align-items:baseline;gap:20px;padding:26px 0;cursor:default;transition:padding .35s,color .35s}
+.menu li::before{counter-increment:m;content:"0" counter(m);color:var(--mute);font-size:13px}
+.menu li h3{font-family:"Noto Serif Display",serif;font-weight:300;font-size:clamp(30px,4vw,60px);margin:0;line-height:1}
+.menu li p{margin:0;color:var(--mute)}
+.menu li:hover{padding-left:18px}
+.menu li:hover h3{font-style:italic;color:var(--crema)}
+#float{position:fixed;left:0;top:0;width:260px;aspect-ratio:4/5;pointer-events:none;z-index:30;opacity:0;transform:translate(-50%,-50%) scale(.85);transition:opacity .25s,transform .25s;overflow:hidden}
+#float.on{opacity:1;transform:translate(-50%,-50%) scale(1)}
+#float img{width:100%;height:100%;object-fit:cover}
+
+.cups{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);align-items:center}
+.cups img{width:100%;display:block}
+.cups .pair{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.cups .pair img{aspect-ratio:1;object-fit:cover}
+.cups ul{list-style:none;padding:0;margin:24px 0 0;columns:2;column-gap:30px}
+.cups li{padding:8px 0;border-bottom:1px solid var(--line);break-inside:avoid}
+
+.stores .row{display:grid;grid-template-columns:70px minmax(0,1.2fr) minmax(0,1fr) auto;gap:20px;align-items:baseline;padding:30px 0;border-bottom:1px solid var(--line)}
+.stores .row:first-of-type{border-top:1px solid var(--line)}
+.stores .row h3{font-family:"Noto Serif Display",serif;font-weight:300;font-size:clamp(28px,3.4vw,48px);margin:0;line-height:1}
+.stores .row span{color:var(--mute)}
+.stores .row a{color:var(--crema);font-weight:600;white-space:nowrap}
+
+footer{border-top:1px solid var(--line);padding:60px 0 40px}
+footer .wrap{display:grid;grid-template-columns:minmax(0,2fr) minmax(0,1fr) minmax(0,1fr);gap:30px}
+footer .serif{font-size:clamp(40px,6vw,96px);line-height:1;margin:0}
+footer .serif i{color:var(--crema)}
+footer p{margin:0 0 8px;color:var(--mute)}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity 1s,transform 1s cubic-bezier(.2,.7,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(max-width:860px){.head{flex-wrap:wrap}.menu .head .lab{display:none}header.top nav{display:none}.lede,.cups,footer .wrap{grid-template-columns:minmax(0,1fr)}.menu li{grid-template-columns:40px minmax(0,1fr)}.menu li p{grid-column:2}.stores .row{grid-template-columns:40px minmax(0,1fr)}.stores .row>*:nth-child(n+3){grid-column:2}.cups ul{columns:1}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<header class="top"><div class="wrap"><img src="../img/logo-white.png" alt="ΜΙΚΡΟ"><nav><a href="#menu">Μενού</a><a href="#stores">Καταστήματα</a><a href="https://www.fagi.gr/eshops/mikro/">Delivery</a></nav></div></header>
+
+<header class="hero">
+  <div class="ph"><img src="../img/ig-choco.jpg" alt="Χειροποίητη σοκολατόπιτα ΜΙΚΡΟ"></div>
+  <div class="wrap">
+    <div class="lab">ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη</div>
+    <h1 class="serif">Eat, drink,<br><i>repeat.</i></h1>
+    <div class="row"><p>Καφές, πρωινό και κάτι γλυκό για μετά. Τέσσερα ΜΙΚΡΑ στη Μυτιλήνη και delivery σε όλη την πόλη.</p><a class="cta" href="https://www.fagi.gr/eshops/mikro/">Παράγγειλε στο Φαγί.gr →</a></div>
+  </div>
+</header>
+
+<section class="wrap lede">
+  <div class="lab rv">Από το 1ο ποτήρι</div>
+  <p class="serif rv">Ένα μικρό ριγέ ποτήρι, ένας <i>freddo espresso</i> όπως πρέπει, και ένα πιάτο που αξίζει να κάτσεις λίγο παραπάνω.</p>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap head"><h2 class="serif">Από το <i>Instagram</i></h2><a class="cta" href="https://www.instagram.com/mikrocoffee/">@mikrocoffee</a></div>
+  <div class="strip">
+    <figure><img src="../img/ig-sando.jpg" alt=""><figcaption><b>Sando Scrambled Eggs</b><span>Brunch</span></figcaption></figure>
+    <figure><img src="../img/ig-bowl.jpg" alt=""><figcaption><b>Healthy Bowl</b><span>Fresh</span></figcaption></figure>
+    <figure><img src="../img/ig-pancakes.jpg" alt=""><figcaption><b>Pancakes</b><span>Γλυκό</span></figcaption></figure>
+    <figure><img src="../img/ig-choco.jpg" alt=""><figcaption><b>Σοκολατόπιτα</b><span>Χειροποίητη</span></figcaption></figure>
+  </div>
+</section>
+
+<section class="wrap menu" id="menu">
+  <div class="head"><h2 class="serif">Το <i>μενού</i></h2><span class="lab">Πέρασε τον κέρσορα</span></div>
+  <ol>
+    <li data-img="../img/ig-sando.jpg"><h3>Brunch</h3><p>Egg Benedict, French Toast, Healthy Bagel, Sando Scrambled Eggs</p></li>
+    <li data-img="../img/bake-1.jpg"><h3>Φούρνος</h3><p>Κουλούρι «Σαμιώτης», σπανακόπιτα ταψιού, κρουασάν βουτύρου</p></li>
+    <li data-img="../img/sando-1.jpg"><h3>Sando & focaccia</h3><p>Focaccia Caesars, Club Sandwich, αραβική πίτα κοτόπουλο</p></li>
+    <li data-img="../img/burger-1.jpg"><h3>Burgers</h3><p>Top Gun, Hot Honey, Cheese Burger, Truffle Fries</p></li>
+    <li data-img="../img/ig-pancakes.jpg"><h3>Γλυκά</h3><p>Σοκολατόπιτα, Pancake Dubai, Banoffee, Vaflaki Oreo</p></li>
+    <li data-img="../img/ig-bowl.jpg"><h3>Bowls</h3><p>Healthy Bowl, Energy Bowl, ΜΙΚΡΟ Salad, smoothies</p></li>
+  </ol>
+</section>
+<div id="float"><img alt=""></div>
+
+<section class="wrap cups">
+  <div class="pair rv"><img src="../img/freddo-esp.jpg" alt="Freddo espresso"><img src="../img/freddo-cap.jpg" alt="Freddo cappuccino"></div>
+  <div class="rv">
+    <div class="lab">Ο καφές</div>
+    <h2 class="serif" style="font-size:clamp(40px,5vw,76px);line-height:1;margin:10px 0 0">Ζεστός ή <i style="color:var(--crema)">παγωμένος</i></h2>
+    <ul><li>Freddo Espresso</li><li>Freddo Cappuccino</li><li>Freddo με φυτική κρέμα</li><li>Cappuccino · Latte</li><li>Ελληνικός · Φραπέ</li><li>Σοκολάτα με Μαστίχα Χίου</li></ul>
+  </div>
+</section>
+
+<section class="wrap stores" id="stores">
+  <div class="head"><h2 class="serif">Βρες ένα <i>ΜΙΚΡΟ</i></h2><span class="lab">Μυτιλήνη, Λέσβος</span></div>
+  <div class="row"><span>01</span><h3>Γήπεδο</h3><span>Ε. Βοστάνη 1</span><a href="tel:+302251025800">22510 25800</a></div>
+  <div class="row"><span>02</span><h3>Επάνω Σκάλα</h3><span>Ναυμαχίας Έλλης 39</span><a href="https://www.fagi.gr/eshops/mikro2/">Delivery →</a></div>
+  <div class="row"><span>03</span><h3>Concept Kiosk</h3><span>Θεοκρίτου 76</span><a href="https://www.instagram.com/mikrocoffee/">Instagram →</a></div>
+  <div class="row"><span>04</span><h3>Κρατήγου</h3><span>Ε.Ο. Μυτιλήνης–Κρατήγου</span><a href="https://www.instagram.com/mikrocoffee/">Instagram →</a></div>
+</section>
+
+<footer><div class="wrap">
+  <p class="serif">Τα λέμε<br><i>αύριο το πρωί.</i></p>
+  <div><p>Τηλέφωνα</p>22510 25800<br>22233 · 45600 · 63553</div>
+  <div><p>Social</p><a href="https://www.instagram.com/mikrocoffee/">Instagram</a><br><a href="https://web.facebook.com/Mikrocoffee">Facebook</a><br><p style="margin-top:20px"><i>Προσχέδιο Γ · «Espresso»</i></p></div>
+</div></footer>
+
+<script>
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.2});
+document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+const f=document.getElementById('float'),fi=f.querySelector('img');
+if(matchMedia('(hover:hover)').matches){
+  document.querySelectorAll('.menu li').forEach(li=>{
+    li.addEventListener('pointerenter',()=>{fi.src=li.dataset.img;f.classList.add('on')});
+    li.addEventListener('pointerleave',()=>f.classList.remove('on'));
+  });
+  addEventListener('pointermove',e=>{f.style.left=(e.clientX+150)+'px';f.style.top=e.clientY+'px'});
+}
+</script>
+</body>
+</html>
