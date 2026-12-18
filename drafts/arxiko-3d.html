@@ -1,0 +1,555 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη</title>
+<meta name="description" content="ΜΙΚΡΟ Coffee Roasters στη Μυτιλήνη: καφές, σφολιατοειδή, burgers, pancakes και brunch. Τέσσερα σημεία στη Μυτιλήνη και delivery σε όλη την πόλη.">
+<meta property="og:title" content="ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη">
+<meta property="og:description" content="Μικρό ποτήρι. Μεγάλη γεύση. Καφές, φαγητό και delivery από τέσσερα σημεία στη Μυτιλήνη.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Commissioner:wght@300;400;500;600;800;900&family=Advent+Pro:wght@300;500&display=swap" rel="stylesheet">
+<style>
+:root{--teal:#2fa3b6;--deep:#0f5560;--ink:#10272b;--cream:#fbf8f2;--paper:#ffffff;--coffee:#3a2215;--crema:#d98a35;--mute:#4f6a6f}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:80px;background:var(--cream)}
+html.lenis,html.lenis body{height:auto}
+.lenis.lenis-smooth{scroll-behavior:auto!important}
+body{margin:0;background:var(--cream);color:var(--ink);font:16px/1.6 Commissioner,system-ui,sans-serif;overflow-x:clip}
+a{color:inherit}
+h1,h2,h3{font-family:Commissioner,system-ui,sans-serif;font-weight:900;line-height:.95;margin:0;letter-spacing:-.02em}
+h2{font-size:clamp(44px,7.4vw,112px)}
+p{margin:0 0 1em;max-width:60ch}
+.t{color:var(--teal)}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section,footer{position:relative;z-index:2}
+.kick{display:inline-block;font-weight:600;font-size:14px;color:var(--deep);background:rgba(47,163,182,.14);padding:6px 14px;border-radius:99px;margin-bottom:18px}
+.stripes{background:repeating-linear-gradient(90deg,var(--teal) 0 26px,#fff 26px 52px)}
+
+#gl{position:fixed;inset:0;width:100vw;height:100vh;z-index:1;pointer-events:none}
+#bgfx{position:fixed;inset:0;z-index:0;background:var(--deep);opacity:0;transition:opacity .7s;pointer-events:none}
+body.dark #bgfx{opacity:1}
+
+/* loader */
+#load{position:fixed;inset:0;z-index:60;display:grid;place-items:center;background:var(--cream);transition:clip-path 1s cubic-bezier(.8,0,.2,1);clip-path:circle(150% at 50% 50%)}
+#load.out{clip-path:circle(0% at 50% 50%)}
+#load img{width:min(170px,40vw);height:auto;animation:pulse 1.3s ease-in-out infinite}
+@keyframes pulse{50%{transform:scale(.94);opacity:.6}}
+@keyframes draw{to{stroke-dashoffset:0}}
+
+/* nav */
+nav{position:fixed;top:12px;left:50%;transform:translateX(-50%);z-index:30;width:min(1200px,calc(100% - 24px));display:flex;align-items:center;justify-content:space-between;gap:12px;padding:10px 12px 10px 18px;background:rgba(255,255,255,.78);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-radius:99px;box-shadow:0 8px 30px rgba(15,85,96,.12)}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--teal)}
+.brand img{height:46px;width:auto;display:block}
+nav ul{display:flex;gap:clamp(10px,2vw,26px);list-style:none;margin:0;padding:0;font-weight:500;font-size:15px}
+nav ul a{text-decoration:none}
+nav ul a:hover{color:var(--teal)}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:46px;padding:0 22px;border-radius:99px;background:var(--teal);color:#fff;font-weight:600;text-decoration:none;border:0;font-size:15px;transition:transform .3s,background .3s;white-space:nowrap}
+.btn:hover{transform:translateY(-2px) scale(1.03);background:var(--deep)}
+.btn.o{background:transparent;color:var(--deep);box-shadow:inset 0 0 0 2px var(--deep)}
+.btn.o:hover{background:var(--deep);color:#fff}
+.btn svg{width:18px;height:18px}
+@media(max-width:860px){nav ul{display:none}}
+
+#bar{position:fixed;left:0;top:0;height:4px;width:100%;transform-origin:0 50%;transform:scaleX(0);background:var(--teal);z-index:40}
+
+/* hero */
+#hero{min-height:100svh;display:grid;align-items:center;padding:120px 0 60px}
+#hero .wrap{width:100%}
+#hero h1{font-size:clamp(56px,9.6vw,150px);max-width:9ch}
+#hero h1 .l{display:block;overflow:hidden;padding-bottom:.06em}
+#hero h1 .in{display:inline-block}
+#hero .lead{font-size:clamp(17px,1.5vw,20px);color:var(--mute);margin:26px 0 30px;max-width:40ch}
+.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}
+.where{margin-top:34px;display:flex;gap:10px;flex-wrap:wrap}
+.where span{font-size:14px;font-weight:500;background:#fff;border-radius:99px;padding:8px 14px;box-shadow:0 4px 14px rgba(15,85,96,.08)}
+.where i{display:inline-block;width:8px;height:8px;border-radius:50%;background:var(--teal);margin-right:8px;vertical-align:middle;box-shadow:0 0 0 4px rgba(47,163,182,.2);animation:ping 1.6s infinite}
+@keyframes ping{50%{box-shadow:0 0 0 8px rgba(47,163,182,0)}}
+@media(max-width:760px){#hero{align-items:end;padding-top:52svh}#hero h1{font-size:clamp(48px,14vw,72px)}}
+
+/* marquee */
+.marq{overflow:hidden;background:var(--deep);color:#fff;padding:18px 0;transform:rotate(-2deg) scale(1.05);position:relative;z-index:3}
+.marq.s{background:var(--teal);transform:rotate(1.6deg) scale(1.05);margin-top:-14px}
+.marq .tr{display:flex;width:max-content;font:800 clamp(26px,4.2vw,54px)/1 Commissioner,sans-serif;white-space:nowrap}
+.marq .tr span{padding:0 .45em;display:flex;align-items:center;gap:.9em}
+.marq .tr span::after{content:"";width:.34em;height:.34em;border-radius:50%;background:currentColor;opacity:.6}
+
+/* coffee */
+#coffee{padding:clamp(100px,16vh,180px) 0}
+.half{margin-left:auto;width:min(620px,100%)}
+.drinks{margin-top:30px}
+.grp{border-top:2px solid var(--ink);padding:16px 0 10px}
+.grp h3{font-size:15px;font-weight:600;color:var(--teal);letter-spacing:0;margin-bottom:6px}
+.grp ul{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:4px 0}
+.grp li{font:800 clamp(24px,2.8vw,38px)/1.15 Commissioner,sans-serif;letter-spacing:-.02em;margin-right:.55em;transition:color .25s,transform .25s;cursor:default}
+.grp li:hover{color:var(--teal);transform:translateY(-3px) rotate(-1.5deg)}
+.grp li em{font-style:normal;color:var(--crema)}
+.freddo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;margin-top:34px}
+.freddo figure{margin:0;background:#fff;padding:10px 10px 14px;border-radius:22px;box-shadow:0 16px 40px rgba(15,85,96,.16)}
+.freddo figure:nth-child(1){transform:rotate(-3deg)}.freddo figure:nth-child(2){transform:rotate(2.5deg) translateY(18px)}
+.freddo img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:14px;display:block}
+.freddo figcaption{font-weight:700;margin-top:10px;font-size:15px}
+.freddo figcaption span{display:block;font-weight:400;font-size:13px;color:var(--mute)}
+.flogo{width:min(180px,40vw);margin:0 auto 18px;display:block}
+@media(min-width:761px){.flogo{display:none}}
+@media(max-width:760px){#coffee .half{background:rgba(251,248,242,.88);border-radius:28px;padding:20px;backdrop-filter:blur(6px)}}
+
+/* menu (sticky stepper) */
+#menu{height:620vh}
+#menu .stick{position:sticky;top:0;height:100svh;display:grid;align-items:center;overflow:hidden}
+#menu .bgword{position:absolute;inset:auto 0 4vh 0;font:900 clamp(90px,19vw,300px)/.8 Commissioner,sans-serif;color:rgba(47,163,182,.1);white-space:nowrap;text-align:center;letter-spacing:-.04em;transition:opacity .5s}
+.mgrid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:40px;align-items:center}
+.mcat{position:relative;min-height:600px}
+.mph{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:0 0 18px}
+.mph figure{margin:0;border-radius:20px;overflow:hidden;background:#fff;box-shadow:0 10px 26px rgba(15,85,96,.14);transform:rotate(var(--r));transition:transform .4s}
+.mph figure:hover{transform:rotate(0) scale(1.06)}
+.mph img{width:100%;aspect-ratio:1;object-fit:cover;display:block}
+.mph figcaption{font-size:12.5px;font-weight:600;padding:7px 10px}
+.mcat article{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .6s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
+.mcat article.on{opacity:1;transform:none;pointer-events:auto}
+.mcat .n{font:300 18px "Advent Pro",sans-serif;letter-spacing:.2em;color:var(--teal)}
+.mcat h3{font-size:clamp(44px,6vw,92px);margin:6px 0 16px}
+.mcat p{color:var(--mute);font-size:17px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips span{background:#fff;border-radius:14px;padding:10px 14px;font-weight:600;font-size:15px;box-shadow:0 6px 18px rgba(15,85,96,.08)}
+.steps{display:flex;gap:8px;margin-top:28px;flex-wrap:wrap}
+.steps button{font:600 13px Commissioner,sans-serif;border:0;border-radius:99px;padding:0 14px;min-height:36px;background:rgba(15,85,96,.08);color:var(--deep);cursor:pointer;transition:.3s}
+.steps button.on{background:var(--teal);color:#fff}
+.mnote{font-size:13px;color:var(--mute);margin-top:18px}
+@media(max-width:860px){.mgrid{grid-template-columns:minmax(0,1fr)}.mcat{min-height:76svh;background:rgba(251,248,242,.9);border-radius:28px;padding:22px}.mcat article{inset:22px}}
+
+/* instagram */
+#insta{padding:clamp(90px,14vh,160px) 0 clamp(60px,10vh,120px)}
+#insta .head{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap;margin-bottom:40px}
+.ig{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,2vw,24px)}
+.ig figure{margin:0;background:#fff;border-radius:26px;overflow:hidden;box-shadow:0 20px 50px rgba(15,85,96,.16)}
+.ig figure:nth-child(even){margin-top:70px}
+.ig .im{overflow:hidden;aspect-ratio:3/4}
+.ig img{width:100%;height:115%;object-fit:cover;display:block}
+.ig figcaption{padding:14px 16px 18px;font-size:14.5px;line-height:1.45}
+.ig figcaption b{display:block;font-size:13px;color:var(--teal);margin-bottom:4px}
+@media(max-width:860px){.ig{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ig figure:nth-child(even){margin-top:40px}}
+/* stores */
+#stores{padding:clamp(90px,14vh,160px) 0}
+#stores .head{text-align:center;margin:0 auto 46vh}
+#stores .head p{margin:16px auto 0;color:var(--mute)}
+.shops{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+@media(max-width:1180px){.shops{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}}
+.shop{background:#fff;border-radius:34px;padding:clamp(22px,3vw,38px);position:relative;overflow:hidden;box-shadow:0 20px 60px rgba(15,85,96,.12);transition:transform .5s}
+.shop:hover{transform:translateY(-8px) rotate(-.6deg)}
+.shop::before{content:"";position:absolute;left:0;right:0;top:0;height:14px;background:repeating-linear-gradient(90deg,var(--teal) 0 22px,#fff 22px 44px)}
+.shop .lbl{font:300 16px "Advent Pro",sans-serif;letter-spacing:.28em;color:var(--teal);margin-top:10px;display:block}
+.shop h3{font-size:clamp(30px,2.8vw,44px);margin:6px 0 10px}
+.shop .tag{display:inline-block;font-size:12.5px;font-weight:600;color:var(--deep);background:rgba(47,163,182,.14);border-radius:99px;padding:4px 10px;margin-bottom:10px}
+.shop address{font-style:normal;font-size:16px;font-weight:500;margin-bottom:20px;min-height:3.2em}
+.shop .row .btn{min-height:44px}
+@media(max-width:760px){.shops{grid-template-columns:minmax(0,1fr)}#stores .head{margin-bottom:34svh}}
+
+/* delivery */
+#delivery{min-height:200vh;color:#fff;overflow:clip}
+#delivery .stick{position:sticky;top:0;min-height:100svh;display:grid;align-content:center;padding:100px 0}
+#delivery h2{font-size:clamp(52px,10vw,170px);text-align:center}
+#delivery h2 .t{color:#7fd9e6}
+#delivery .lead{text-align:center;margin:22px auto 28px;font-size:clamp(17px,1.5vw,20px);color:#cfe7ea;max-width:46ch}
+#delivery .row{justify-content:center}
+#delivery .btn{background:#fff;color:var(--deep)}
+#delivery .btn:hover{background:var(--teal);color:#fff}
+.areas{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;margin-top:36px;max-width:860px;margin-inline:auto}
+.areas span{border:1.5px solid rgba(255,255,255,.3);border-radius:99px;padding:6px 14px;font-size:14px}
+.combo{margin:34px auto 0;max-width:560px;text-align:center;background:rgba(255,255,255,.08);border-radius:24px;padding:18px 22px;font-size:16px}
+.combo b{color:#7fd9e6}
+.speed{position:absolute;inset:0;pointer-events:none;background:repeating-linear-gradient(180deg,transparent 0 46px,rgba(255,255,255,.05) 46px 48px)}
+
+/* footer */
+footer{min-height:110svh;display:grid;align-content:end;padding:0 0 26px}
+.fbig{text-align:center;margin-bottom:6vh}
+.fbig h2{font-size:clamp(56px,12vw,190px)}
+.fbig p{margin:14px auto 22px;color:var(--mute);font-size:18px}
+.fbig .row{justify-content:center}
+.fcols{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;border-top:2px solid var(--ink);padding-top:24px}
+.fcols h4{margin:0 0 6px;font-size:14px;color:var(--teal)}
+.fcols p,.fcols a{font-size:15px;margin:0}
+.fcols ul{list-style:none;margin:0;padding:0}
+.legal{display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px;margin-top:26px;font-size:13px;color:var(--mute)}
+@media(max-width:760px){.fcols{grid-template-columns:minmax(0,1fr)}footer{padding-top:40svh}}
+
+#cur{position:fixed;left:0;top:0;width:14px;height:14px;border-radius:50%;background:var(--teal);z-index:70;pointer-events:none;transform:translate(-50%,-50%);transition:width .3s,height .3s,opacity .3s;mix-blend-mode:multiply}
+#cur.big{width:64px;height:64px;opacity:.45}
+@media(hover:none){#cur{display:none}}
+:focus-visible{outline:3px solid var(--crema);outline-offset:3px}
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="m" viewBox="0 0 100 116"><path d="M8 108V8l40 74M92 108V8L52 82" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/><circle cx="50" cy="95" r="12" fill="none" stroke="currentColor" stroke-width="6"/></symbol>
+</svg>
+<div id="load"><img src="../img/logo-teal.png" alt="ΜΙΚΡΟ Coffee Roasters"></div>
+<div id="bgfx"></div>
+<canvas id="gl"></canvas>
+<div id="bar"></div>
+<div id="cur"></div>
+
+<nav>
+  <a class="brand" href="#hero" aria-label="ΜΙΚΡΟ Coffee Roasters, αρχή"><img src="../img/logo-dark.png" alt="ΜΙΚΡΟ Coffee Roasters"></a>
+  <ul>
+    <li><a href="#coffee">Καφές</a></li>
+    <li><a href="#menu">Μενού</a></li>
+    <li><a href="#stores">Καταστήματα</a></li>
+    <li><a href="#delivery">Delivery</a></li>
+    <li><a href="#contact">Επικοινωνία</a></li>
+  </ul>
+  <a class="btn" href="#delivery">Παράγγειλε</a>
+</nav>
+
+<main>
+<section id="hero" data-f="0">
+  <div class="wrap">
+    <span class="kick">Eat · Drink · Repeat · Μυτιλήνη</span>
+    <h1><span class="l"><span class="in">Μικρό</span></span><span class="l"><span class="in">ποτήρι.</span></span><span class="l"><span class="in t">Μεγάλη</span></span><span class="l"><span class="in t">γεύση.</span></span></h1>
+    <p class="lead">Καφές όπως τον θες, φρέσκα σφολιατοειδή, burgers, pancakes και brunch. Σε τέσσερα σημεία της Μυτιλήνης, με delivery σε όλη την πόλη.</p>
+    <div class="row">
+      <a class="btn" href="#delivery">Παράγγειλε delivery <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><path d="M5 12h14M13 6l6 6-6 6"/></svg></a>
+      <a class="btn o" href="#menu">Δες το μενού</a>
+    </div>
+    <div class="where"><span><i></i>Ε. Βοστάνη 1</span><span><i></i>Ν. Έλλης 39</span><span><i></i>Θεοκρίτου 76</span><span><i></i>Ε.Ο. Μυτιλήνης–Κρατήγου</span></div>
+  </div>
+</section>
+
+<div class="marq"><div class="tr" data-d="1"></div></div>
+<div class="marq s"><div class="tr" data-d="-1"></div></div>
+
+<section id="coffee" data-f="1">
+  <div class="wrap">
+    <div class="half">
+      <span class="kick">Ο καφές</span>
+      <h2>Όπως<br><span class="t">τον θες.</span></h2>
+      <div class="drinks" id="drinks"></div>
+      <div class="freddo"><figure><img src="../img/freddo-esp.jpg" alt="Freddo espresso σε διάφανο ποτήρι ΜΙΚΡΟ"><figcaption>Freddo Espresso<span>Στο διάφανο ποτήρι ΜΙΚΡΟ</span></figcaption></figure><figure><img src="../img/freddo-cap.jpg" alt="Freddo cappuccino σε διάφανο ποτήρι ΜΙΚΡΟ"><figcaption>Freddo Cappuccino<span>Με αφρόγαλα από πάνω</span></figcaption></figure></div>
+    </div>
+  </div>
+</section>
+
+<section id="menu" data-f="2">
+  <div class="stick">
+    <div class="bgword" id="bgword">ΜΕΝΟΥ</div>
+    <div class="wrap mgrid">
+      <div>
+        <div class="mcat" id="mcat"></div>
+        <div class="steps" id="steps"></div>
+        <p class="mnote">Η διαθεσιμότητα αλλάζει ανά κατάστημα.</p>
+      </div>
+      <div></div>
+    </div>
+  </div>
+</section>
+
+<section id="insta" data-f="2">
+  <div class="wrap">
+    <div class="head"><div><span class="kick">Από το Instagram μας</span><h2>Στο χέρι,<br><span class="t">στο ΜΙΚΡΟ.</span></h2></div><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Ακολούθησε @mikrocoffee</a></div>
+    <div class="ig">
+      <figure><div class="im"><img src="../img/ig-sando.jpg" alt="Sando Scrambled Eggs σε χάρτινο κουτί" loading="lazy"></div><figcaption><b>Sando Scrambled Eggs</b>Ξεκίνα τη μέρα σου με το Sando Scrambled Eggs.</figcaption></figure>
+      <figure><div class="im"><img src="../img/ig-bowl.jpg" alt="Healthy Bowl με γιαούρτι, φρούτα και ξηρούς καρπούς" loading="lazy"></div><figcaption><b>Healthy Bowl</b>Είναι εδώ για να δώσει ενέργεια στη μέρα σου.</figcaption></figure>
+      <figure><div class="im"><img src="../img/ig-choco.jpg" alt="Χειροποίητη σοκολατόπιτα με λευκή σοκολάτα" loading="lazy"></div><figcaption><b>Σοκολατόπιτα</b>Εσύ δοκίμασες τη χειροποίητη σοκολατόπιτά μας;</figcaption></figure>
+      <figure><div class="im"><img src="../img/ig-pancakes.jpg" alt="Pancakes σε μπολ με σοκολάτα και πουράκια" loading="lazy"></div><figcaption><b>Pancakes</b>Φτιάξε τα δικά σου pancakes, όπως τα θέλεις.</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="stores" data-f="3">
+  <div class="wrap">
+    <div class="head"><span class="kick">Τα καταστήματα</span><h2>Τέσσερα <span class="t">ΜΙΚΡΑ</span><br>στη Μυτιλήνη.</h2><p>Πέρνα για καφέ στο χέρι, κάτσε για brunch ή πάρ' τον στον δρόμο.</p></div>
+    <div class="shops">
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 01</span><h3>Γήπεδο</h3><span class="tag">Καφέ & κουζίνα</span><address>Ε. Βοστάνη 1, Μυτιλήνη<br><a href="tel:+302251025800">22510 25800</a></address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+%CE%95.+%CE%92%CE%BF%CF%83%CF%84%CE%AC%CE%BD%CE%B7+1+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro/" target="_blank" rel="noopener">Delivery</a></div></article>
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 02</span><h3>Επάνω Σκάλα</h3><span class="tag">Καφέ & brunch</span><address>Ναυμαχίας Έλλης 39, Μυτιλήνη</address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+%CE%9D%CE%B1%CF%85%CE%BC%CE%B1%CF%87%CE%AF%CE%B1%CF%82+%CE%88%CE%BB%CE%BB%CE%B7%CF%82+39+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a><a class="btn o" href="https://www.fagi.gr/eshops/mikro2/" target="_blank" rel="noopener">Delivery</a></div></article>
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 03</span><h3>Concept Kiosk</h3><span class="tag">Καφές στο χέρι</span><address>Θεοκρίτου 76, Μυτιλήνη</address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+%CE%98%CE%B5%CE%BF%CE%BA%CF%81%CE%AF%CF%84%CE%BF%CF%85+76+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7" target="_blank" rel="noopener">Οδηγίες</a></div></article>
+      <article class="shop"><span class="lbl">ΜΙΚΡΟ 04</span><h3>Κρατήγου</h3><span class="tag">Στον δρόμο σου</span><address>Ε.Ο. Μυτιλήνης–Κρατήγου</address>
+        <div class="row"><a class="btn" href="https://www.google.com/maps/search/?api=1&query=%CE%9C%CE%99%CE%9A%CE%A1%CE%9F+Coffee+%CE%95%CE%B8%CE%BD%CE%B9%CE%BA%CE%AE+%CE%9F%CE%B4%CF%8C%CF%82+%CE%9C%CF%85%CF%84%CE%B9%CE%BB%CE%AE%CE%BD%CE%B7%CF%82+%CE%9A%CF%81%CE%B1%CF%84%CE%AE%CE%B3%CE%BF%CF%85" target="_blank" rel="noopener">Οδηγίες</a></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="delivery" data-f="4">
+  <div class="speed"></div>
+  <div class="stick wrap">
+    <h2>Από το ΜΙΚΡΟ<br><span class="t">στην πόρτα σου.</span></h2>
+    <p class="lead">Παράγγειλε online από το Φαγί.gr. Ο καφές σου έρχεται ζεστός, ή παγωμένος, σε Μυτιλήνη και γύρω περιοχές.</p>
+    <div class="row">
+      <a class="btn" href="https://www.fagi.gr/eshops/mikro/" target="_blank" rel="noopener">Delivery · Γήπεδο</a>
+      <a class="btn" href="https://www.fagi.gr/eshops/mikro2/" target="_blank" rel="noopener">Delivery · Επάνω Σκάλα</a>
+    </div>
+    <div class="areas" id="areas"></div>
+    <div class="combo">Για πρωινό στα γρήγορα: <b>1 τοστ + 1 φυσικός χυμός</b>, σε combo από το Γήπεδο.</div>
+  </div>
+</section>
+</main>
+
+<footer id="contact" data-f="5">
+  <div class="wrap">
+    <div class="fbig">
+      <img class="flogo" src="../img/logo-dark.png" alt="ΜΙΚΡΟ Coffee Roasters">
+      <h2>Τα λέμε<br><span class="t">στο ΜΙΚΡΟ.</span></h2>
+      <p>Ακολούθησέ μας για νέα, προσφορές και ό,τι καινούργιο βγαίνει από τον πάγκο.</p>
+      <div class="row"><a class="btn" href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><a class="btn o" href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></div>
+    </div>
+    <div class="fcols">
+      <div><h4>Καταστήματα</h4><p>Ε. Βοστάνη 1 · Ν. Έλλης 39<br>Θεοκρίτου 76 (Concept Kiosk)<br>Ε.Ο. Μυτιλήνης–Κρατήγου</p></div>
+      <div><h4>Τηλέφωνα</h4><p><a href="tel:+302251025800">22510 25800</a> · <a href="tel:+302251022233">22510 22233</a><br><a href="tel:+302251045600">22510 45600</a> · <a href="tel:+302251063553">22510 63553</a></p></div>
+      <div><h4>Social</h4><p><a href="https://www.instagram.com/mikrocoffee/" target="_blank" rel="noopener">Instagram @mikrocoffee</a><br><a href="https://web.facebook.com/Mikrocoffee" target="_blank" rel="noopener">Facebook</a></p></div>
+    </div>
+    <div class="legal"><span>© ΜΙΚΡΟ Coffee Roasters · Μυτιλήνη, Λέσβος</span><a href="https://linktr.ee/mikrocoffee" target="_blank" rel="noopener">linktr.ee/mikrocoffee</a></div>
+  </div>
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/three@0.128.0/build/three.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js"></script>
+<script src="https://unpkg.com/lenis@1.1.13/dist/lenis.min.js"></script>
+<script>
+{
+const RM=matchMedia('(prefers-reduced-motion: reduce)').matches;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+let mobile=innerWidth<760;
+
+/* ---------- content ---------- */
+const drinks=[
+  ['Espresso & γάλα',['Espresso','Americano','Cappuccino','Latte','Mochaccino']],
+  ['Freddo',['Freddo Espresso','Freddo Cappuccino','Freddo με φυτική κρέμα']],
+  ['Κλασικοί',['Ελληνικός','Φραπέ','Nes','Γαλλικός','Φίλτρου με γεύση']],
+  ['Σοκολάτες',['Λευκή με <em>Μαστίχα Χίου</em>','Φουντούκι','Αλατισμένη καραμέλα','Λευκή με cranberry','Φράουλα']],
+  ['Και ακόμα',['Φυσικοί χυμοί','Smoothies','Τσάι']]
+];
+$('#drinks').innerHTML=drinks.map(([h,l])=>`<div class="grp"><h3>${h}</h3><ul>${l.map(x=>`<li>${x}</li>`).join('')}</ul></div>`).join('');
+
+const cats=[
+  {h:'Πρωινό & brunch',w:'BRUNCH',ph:'brunch',pc:['Sando Scrambled Eggs', 'French Toast', 'Healthy Bagel'],p:'Για αργά πρωινά και Σαββατοκύριακα που ξεκινάνε σωστά.',i:['Egg Benedict','French Toast','Healthy Bagel','Sando Scrambled Eggs','Ομελέτα ΜΙΚΡΟ','ΜΙΚΡΟ Bagel']},
+  {h:'Σφολιατοειδή & κουλούρια',w:'ΦΟΥΡΝΟΣ',ph:'bake',pc:['Κουλούρι «Σαμιώτης»', 'Σπανακόπιτα ταψιού', 'Κρουασάν βουτύρου'],p:'Ζεστά, τραγανά, για το δρόμο.',i:['Κουλούρι «Σαμιώτης»','Σπανακόπιτα ταψιού','Χειροποίητη λουκανικόπιτα','Πεϊνιρλί','Μπουγάτσα','Κρουασάν βουτύρου','Κοτόπιτα ταψιού']},
+  {h:'Σάντουιτς & focaccia',w:'SANDO',ph:'sando',pc:['Focaccia Caesars', 'Club Sandwich', 'Αραβική πίτα'],p:'Γεμάτα, φρέσκα, ή φτιάξε το δικό σου.',i:['Focaccia Caesars','Focaccia γύρος','Club Sandwich','Αραβική πίτα κοτόπουλο','Κρουασάν σπέσιαλ','Φτιάξε το δικό σου']},
+  {h:'Burgers & fries',w:'BURGER',ph:'burger',pc:['Top Gun Burger', 'Hot Honey Burger', 'Truffle Fries'],p:'Για όταν η πείνα είναι μεγάλη.',i:['Top Gun Burger','Hot Honey Burger','Cheese Burger','Truffle Fries','Κοτομπουκιές']},
+  {h:'Pancakes & γλυκά',w:'ΓΛΥΚΟ',ph:'sweet',pc:['Pancakes', 'Σοκολατόπιτα', 'Vaflaki'],p:'Η γλυκιά πλευρά του ΜΙΚΡΟΥ.',i:['Χειροποίητη σοκολατόπιτα','Pancake Dubai','Pancake Banoffee','Pancake Bueno-Oreo','Fruit Pancakes','Vaflaki Oreo','Κρέπα γλυκιά']},
+  {h:'Bowls & σαλάτες',w:'FRESH',ph:'fresh',pc:['Healthy Bowl', 'ΜΙΚΡΟ Salad', 'Caesar Salad'],p:'Ελαφριά επιλογή, χωρίς συμβιβασμούς στη γεύση.',i:['Healthy Bowl','Energy Bowl','ΜΙΚΡΟ Bowl','ΜΙΚΡΟ Salad','Caesar Salad','Smoothies']}
+];
+$('#mcat').innerHTML=cats.map((c,i)=>`<article class="${i?'':'on'}"><span class="n">${String(i+1).padStart(2,'0')} / ${String(cats.length).padStart(2,'0')}</span><h3>${c.h}</h3><p>${c.p}</p><div class="mph">${c.pc.map((x,k)=>`<figure style="--r:${[-3,2,-1.5][k]}deg"><img src="../img/${c.ph}-${k+1}.jpg" alt="${x}" loading="lazy"><figcaption>${x}</figcaption></figure>`).join('')}</div><div class="chips">${c.i.map(x=>`<span>${x}</span>`).join('')}</div></article>`).join('');
+$('#steps').innerHTML=cats.map((c,i)=>`<button type="button" class="${i?'':'on'}" data-i="${i}">${c.h.split(' ')[0]}</button>`).join('');
+$('#areas').innerHTML=['Μυτιλήνη','Παγανή','Καρά Τεπές','Άνω Χάλικας','Αλυφαντά','Βαρειά','Καγιάνι','Κράτηγος','Μόρια','Παναγιούδα','Πάμφιλα','Θερμή','Λουτρά','Πανεπιστήμιο'].map(x=>`<span>${x}</span>`).join('');
+const mq=['Eat · Drink · Repeat','Freddo Espresso','Cappuccino','Ελληνικός','Φραπέ','Σοκολάτα με Μαστίχα Χίου','Pancakes','Κουλούρι Σαμιώτης'];
+$$('.marq .tr').forEach(t=>{const h=mq.map(x=>`<span>${x}</span>`).join('');t.innerHTML=h+h+h+h});
+
+/* ---------- smooth scroll ---------- */
+const hasG=!!(window.gsap&&window.ScrollTrigger);
+if(hasG)gsap.registerPlugin(ScrollTrigger);
+let lenis=null;
+if(window.Lenis&&!RM){lenis=new Lenis({lerp:.09});
+  if(hasG){lenis.on('scroll',ScrollTrigger.update);gsap.ticker.add(t=>lenis.raf(t*1000));gsap.ticker.lagSmoothing(0)}
+  else{const r=t=>{lenis.raf(t);requestAnimationFrame(r)};requestAnimationFrame(r)}}
+const go=t=>lenis?lenis.scrollTo(t,{duration:1.6}):(typeof t==='number'?scrollTo({top:t,behavior:'smooth'}):t.scrollIntoView({behavior:'smooth'}));
+$$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttribute('href'));if(!t)return;e.preventDefault();go(t)}));
+
+/* cursor */
+const cur=$('#cur');let mx=0,my=0;
+addEventListener('pointermove',e=>{cur.style.left=e.clientX+'px';cur.style.top=e.clientY+'px';mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
+$$('a,button,.grp li,.shop').forEach(el=>{el.addEventListener('pointerenter',()=>cur.classList.add('big'));el.addEventListener('pointerleave',()=>cur.classList.remove('big'))});
+
+/* ---------- section marks → formation value ---------- */
+const secs=$$('[data-f]');let marks=[];
+const measure=()=>{marks=secs.map(s=>{const r=s.getBoundingClientRect(),a=r.top+scrollY;return{f:+s.dataset.f,a,b:a+r.height}})};
+const calcF=()=>{const y=scrollY+innerHeight*.5;let f=0;
+  for(const m of marks){if(y>=m.a){f=m.f;const nx=marks.find(n=>n.f>m.f);if(nx&&y<nx.a){const span=Math.min(innerHeight*.8,nx.a-m.a),into=y-(nx.a-span);if(into>0)f=m.f+(nx.f-m.f)*Math.min(1,into/span)}}}
+  return f};
+measure();addEventListener('load',measure);setTimeout(measure,1200);
+addEventListener('resize',()=>{mobile=innerWidth<760;measure()});
+
+/* menu stepper */
+const menu=$('#menu'),arts=$$('#mcat article'),btns=$$('#steps button'),bgw=$('#bgword');let mi=0,mprog=0;
+const setCat=i=>{if(i===mi)return;mi=i;arts.forEach((a,k)=>a.classList.toggle('on',k===i));btns.forEach((b,k)=>b.classList.toggle('on',k===i));bgw.textContent=cats[i].w};
+btns.forEach(b=>b.addEventListener('click',()=>{const r=menu.getBoundingClientRect(),top=r.top+scrollY,len=r.height-innerHeight;go(top+len*((+b.dataset.i+.5)/cats.length))}));
+
+const st={f:0,fs:0};const bar=$('#bar');
+const dly=document.querySelector('#delivery');
+const onScroll=()=>{st.f=calcF();{const r=dly.getBoundingClientRect();document.body.classList.toggle('dark',r.top<innerHeight*.5&&r.bottom>innerHeight*.5)}
+  const r=menu.getBoundingClientRect();mprog=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));
+  setCat(Math.min(cats.length-1,Math.floor(mprog*cats.length)));
+  bar.style.transform=`scaleX(${scrollY/(document.documentElement.scrollHeight-innerHeight)})`};
+addEventListener('scroll',onScroll,{passive:true});onScroll();
+
+/* ---------- 3D: the ΜΙΚΡΟ cup ---------- */
+const gl=$('#gl');
+let ok=false;
+try{
+const renderer=new THREE.WebGLRenderer({canvas:gl,antialias:true,alpha:true});
+renderer.setPixelRatio(Math.min(devicePixelRatio,2));renderer.setSize(innerWidth,innerHeight);
+renderer.outputEncoding=THREE.sRGBEncoding;
+renderer.shadowMap.enabled=false;
+const scene=new THREE.Scene();
+const cam=new THREE.PerspectiveCamera(35,innerWidth/innerHeight,.1,100);cam.position.set(0,0,12.5);
+
+/* cup texture */
+const TW=2048,TH=1024,tc=document.createElement('canvas');tc.width=TW;tc.height=TH;const g=tc.getContext('2d');
+const TEAL='#2fa3b6',DEEP='#1f7f90';
+const drawLogo=(cx,cy,s,col)=>{g.save();g.translate(cx,cy);g.scale(s,s);g.strokeStyle=col;g.lineWidth=6;g.lineCap='round';g.lineJoin='round';
+  g.beginPath();g.moveTo(-42,50);g.lineTo(-42,-58);g.lineTo(-2,24);g.moveTo(42,50);g.lineTo(42,-58);g.lineTo(2,24);g.stroke();
+  g.beginPath();g.arc(0,37,12,0,Math.PI*2);g.stroke();g.restore()};
+const logoImg=new Image();logoImg.src="../img/logo-teal.png";
+const paintCup=()=>{
+  g.fillStyle='#fff';g.fillRect(0,0,TW,TH);
+  const n=44,w=TW/n;g.fillStyle=TEAL;for(let i=0;i<n;i+=2)g.fillRect(i*w,0,w,TH);
+  // two labels (front/back)
+  [TW*.25,TW*.75].forEach(cx=>{
+    const lw=TW*.25,lh=TH*.66,cy=TH*.5;
+    g.fillStyle='#fff';g.beginPath();g.ellipse(cx,cy,lw/2+28,lh/2+30,0,0,Math.PI*2);g.fill();
+    g.setLineDash([16,12]);g.strokeStyle=DEEP;g.lineWidth=4;g.beginPath();g.ellipse(cx,cy,lw/2+10,lh/2+12,0,0,Math.PI*2);g.stroke();g.setLineDash([]);
+    if(logoImg.complete&&logoImg.naturalWidth){const lh2=lh*.92,lw2=lh2*logoImg.naturalWidth/logoImg.naturalHeight;g.drawImage(logoImg,cx-lw2/2,cy-lh2/2,lw2,lh2)}
+    else{drawLogo(cx,cy,2.15,DEEP)}
+  });
+};
+paintCup();
+const cupTex=new THREE.CanvasTexture(tc);cupTex.encoding=THREE.sRGBEncoding;cupTex.anisotropy=8;
+logoImg.onload=()=>{paintCup();cupTex.needsUpdate=true};
+
+/* foam texture */
+const fc=document.createElement('canvas');fc.width=fc.height=512;const f=fc.getContext('2d');
+const rg=f.createRadialGradient(256,256,20,256,256,256);rg.addColorStop(0,'#e8c99b');rg.addColorStop(.55,'#d9a66a');rg.addColorStop(.85,'#b8773d');rg.addColorStop(1,'#7a4a26');
+f.fillStyle=rg;f.fillRect(0,0,512,512);
+for(let i=0;i<2600;i++){const a=Math.random()*6.28,r=Math.pow(Math.random(),.8)*200;f.fillStyle=`rgba(${50+Math.random()*30|0},${22+Math.random()*15|0},12,${.25+Math.random()*.6})`;f.beginPath();f.arc(256+Math.cos(a)*r,256+Math.sin(a)*r*0.95,Math.random()*4+1,0,6.28);f.fill()}
+for(let i=0;i<300;i++){f.fillStyle='rgba(255,245,225,.35)';f.beginPath();f.arc(Math.random()*512,Math.random()*512,Math.random()*3,0,6.28);f.fill()}
+const foamTex=new THREE.CanvasTexture(fc);foamTex.encoding=THREE.sRGBEncoding;
+
+/* cup geometry */
+const H=2.7,R0=.78,R1=1.08;
+const side=new THREE.CylinderGeometry(R1,R0,H,96,1,true);
+const matSide=new THREE.MeshStandardMaterial({map:cupTex,roughness:.55,metalness:0});
+const matIn=new THREE.MeshStandardMaterial({color:0xf3ede2,roughness:.9,side:THREE.BackSide});
+const matRim=new THREE.MeshStandardMaterial({color:0xffffff,roughness:.5});
+const makeCup=()=>{
+  const grp=new THREE.Group();
+  const s=new THREE.Mesh(side,matSide);grp.add(s);
+  const inn=new THREE.Mesh(new THREE.CylinderGeometry(R1-.02,R0-.02,H-.02,64,1,true),matIn);grp.add(inn);
+  const rim=new THREE.Mesh(new THREE.TorusGeometry(R1,.045,14,96),matRim);rim.rotation.x=Math.PI/2;rim.position.y=H/2;grp.add(rim);
+  const bot=new THREE.Mesh(new THREE.CircleGeometry(R0,48),matRim);bot.rotation.x=Math.PI/2;bot.position.y=-H/2;grp.add(bot);
+  const foam=new THREE.Mesh(new THREE.CircleGeometry(R1-.08,64),new THREE.MeshStandardMaterial({map:foamTex,roughness:.85}));foam.rotation.x=-Math.PI/2;foam.position.y=H/2-.2;grp.add(foam);
+  return grp};
+const cupA=makeCup(),extra=[makeCup(),makeCup(),makeCup()];scene.add(cupA);extra.forEach(c=>{scene.add(c);c.visible=false});
+
+/* lights */
+scene.add(new THREE.HemisphereLight(0xffffff,0x8fb9c0,.85));
+const key=new THREE.DirectionalLight(0xffffff,.9);key.position.set(4,6,8);scene.add(key);
+const fill=new THREE.DirectionalLight(0xbfeaf2,.45);fill.position.set(-6,-2,4);scene.add(fill);
+const back=new THREE.DirectionalLight(0xffe2bd,.6);back.position.set(0,4,-6);scene.add(back);
+
+/* coffee beans */
+const NB=mobile?140:260;
+const bg=new THREE.SphereGeometry(1,20,14);{const p=bg.attributes.position;for(let i=0;i<p.count;i++){let x=p.getX(i)*.7,y=p.getY(i),z=p.getZ(i)*.5;if(z>0)z-=Math.exp(-Math.pow((x+.05*Math.sin(y*3))/.11,2))*.32*z/.5;p.setXYZ(i,x,y,z)}bg.computeVertexNormals()}
+const beans=new THREE.InstancedMesh(bg,new THREE.MeshStandardMaterial({roughness:.38}),NB);scene.add(beans);
+const lin=h=>new THREE.Color(h).convertSRGBToLinear();const bc=[lin('#5a321b'),lin('#6e3e20'),lin('#3d2214'),lin('#7a4826')];
+const seeds=Array.from({length:NB},(_,i)=>({r:Math.random(),a:Math.random()*6.283,b:Math.random(),c:Math.random(),s:.07+Math.random()*.06,sp:.4+Math.random()*1.4,ph:Math.random()*6.28}));
+seeds.forEach((s,i)=>beans.setColorAt(i,bc[i%4]));
+
+/* steam */
+const sc=document.createElement('canvas');sc.width=sc.height=128;const sg=sc.getContext('2d');const sr=sg.createRadialGradient(64,64,0,64,64,64);sr.addColorStop(0,'rgba(255,255,255,.9)');sr.addColorStop(1,'rgba(255,255,255,0)');sg.fillStyle=sr;sg.fillRect(0,0,128,128);
+const steamTex=new THREE.CanvasTexture(sc);const steam=[];
+for(let i=0;i<22;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:steamTex,transparent:true,depthWrite:false,opacity:0,color:0xcfe6ea}));m.userData={o:Math.random(),x:(Math.random()-.5)*.8,z:(Math.random()-.5)*.8};scene.add(m);steam.push(m)}
+
+/* keyframes: x,y,z, rx,ry,rz, scale, twin */
+const KD=[
+  {x:3.3,y:-.25,z:0,rx:.18,ry:0,rz:-.08,s:1.05,tw:0},
+  {x:-3.3,y:-.1,z:.4,rx:.75,ry:2.2,rz:.25,s:1.0,tw:0},
+  {x:3.2,y:-.2,z:0,rx:.15,ry:6.28,rz:-.12,s:1.05,tw:0},
+  {x:-4.2,y:-.95,z:-1,rx:.12,ry:9.4,rz:.05,s:.62,tw:1},
+  {x:3.9,y:-1.5,z:1,rx:.35,ry:12.5,rz:-.5,s:.7,tw:0},
+  {x:0,y:.2,z:-1,rx:1.05,ry:15.7,rz:0,s:1.05,tw:0}];
+const KM=[
+  {x:0,y:1.35,z:-1,rx:.2,ry:0,rz:-.06,s:.82,tw:0},
+  {x:.55,y:2.0,z:-2.5,rx:.7,ry:2.2,rz:.2,s:.7,tw:0},
+  {x:0,y:1.9,z:-2.5,rx:.15,ry:6.28,rz:-.1,s:.7,tw:0},
+  {x:-1.5,y:.15,z:-2,rx:.12,ry:9.4,rz:.05,s:.36,tw:1},
+  {x:1.25,y:-3.6,z:-2,rx:.35,ry:12.5,rz:-.5,s:.42,tw:0},
+  {x:0,y:1.6,z:-1,rx:1.05,ry:15.7,rz:0,s:.8,tw:0}];
+const ease=t=>t<.5?4*t*t*t:1-Math.pow(-2*t+2,3)/2;
+const L=(a,b,k)=>a+(b-a)*k;
+/* bean formations relative to cup centre (cx,cy) */
+const form=(n,s,i,t,C)=>{
+  switch(n){
+    case 0:{const a=s.a+t*.35*(1+s.r*.4),r=2.1+s.r*1.4;return[C.x+Math.cos(a)*r,C.y+Math.sin(a*2+s.ph)*.25+(s.b-.5)*.6,C.z+Math.sin(a)*r*.55]}
+    case 1:{return[(s.r-.5)*14,((s.b*8-t*.6*s.sp)%8+8)%8-4,(s.c-.5)*6-2]}
+    case 2:{const h=(s.b*5+t*.5*s.sp)%5,a=s.a+t*1.6+h*1.4,r=1.4+h*.45;return[C.x+Math.cos(a)*r,C.y-2.2+h,C.z+Math.sin(a)*r]}
+    case 3:{const P=CS[i%4],a=s.a+t*.8,r=(mobile?.7:1.15)+s.r*.5;return[P.x+Math.cos(a)*r,P.y+(s.b-.5)*.8,P.z+Math.sin(a)*r*.5]}
+    case 4:{const x=((s.r*22+t*9*s.sp)%22)-11;return[x,(s.b-.5)*6,(s.c-.5)*3-1]}
+    default:{const y=((s.b*7-t*1.4*s.sp)%7+7)%7;const k=Math.min(1,y/7);return[C.x+(s.r-.5)*4*k,C.y+.8+y*.9,C.z+(s.c-.5)*2.5*k]}
+  }};
+
+const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3(),top=new THREE.Vector3();
+const clock=new THREE.Clock();let fs=0,camX=0,camY=0,spinX=0;
+const C={x:0,y:0,z:0},CS=[0,1,2,3].map(()=>({x:0,y:0,z:0}));
+const frame=()=>{
+  const t=clock.getElapsedTime();
+  fs+=(st.f-fs)*.07;
+  const K=mobile?KM:KD;const i0=Math.min(K.length-1,Math.floor(fs)),i1=Math.min(K.length-1,i0+1),k=ease(fs-i0),A=K[i0],B=K[i1];
+  const p=key=>L(A[key],B[key],k);
+  let ry=p('ry');if(i0===2&&i1===2)ry+=0;
+  const menuSpin=(fs>1.5&&fs<2.6)?mprog*Math.PI*4:0;
+  spinX+=(menuSpin-spinX)*.08;
+  const bob=Math.sin(t*1.2)*.06;
+  cupA.position.set(p('x')+camX*.15,p('y')+bob,p('z'));
+  cupA.rotation.set(p('rx')+my*.08,ry+t*.25+spinX,p('rz')+mx*.05);
+  const sc=p('s');cupA.scale.setScalar(sc);
+  const tw=p('tw');
+  const gap=mobile?1:2.8;
+  extra.forEach((c,k)=>{c.visible=tw>.02;if(!c.visible)return;
+    c.position.set(cupA.position.x+gap*(k+1)*tw,cupA.position.y+Math.sin(t*1.4+k)*.08,cupA.position.z);
+    c.rotation.set(cupA.rotation.x,cupA.rotation.y+(k+1)*1.3,cupA.rotation.z*(k%2?-1:1));c.scale.setScalar(sc*tw)});
+  C.x=cupA.position.x;C.y=cupA.position.y;C.z=cupA.position.z;
+  CS.forEach((P,k)=>{const o=k?extra[k-1].position:cupA.position;P.x=o.x;P.y=o.y;P.z=o.z});
+  // beans
+  for(let i=0;i<NB;i++){const s=seeds[i];
+    const kk=Math.min(1,Math.max(0,k*1.5-s.r*.5));
+    const a=form(i0,s,i,t,C),b=form(i1,s,i,t,C);
+    V.set(L(a[0],b[0],kk),L(a[1],b[1],kk),L(a[2],b[2],kk));
+    E.set(s.ph+t*s.sp,s.ph*2+t*s.sp*.6,s.ph);Q.setFromEuler(E);
+    const z=(mobile?.8:1)*s.s*(i0===3&&i%4&&tw<.5?tw*2:1);S.set(z,z,z);
+    M.compose(V,Q,S);beans.setMatrixAt(i,M)}
+  beans.instanceMatrix.needsUpdate=true;
+  // steam from cup top
+  top.set(0,H/2,0);cupA.localToWorld(top);
+  steam.forEach(m=>{const u=(t*.18+m.userData.o)%1;m.position.set(top.x+m.userData.x*sc+Math.sin(t+u*6)*.15,top.y+u*2.2*sc,top.z+m.userData.z*sc);const z=(.5+u*1.4)*sc;m.scale.set(z,z,z);m.material.opacity=Math.sin(u*Math.PI)*.32*(1-Math.min(1,Math.abs(cupA.rotation.x)*.6))});
+  camX+=(mx*.5-camX)*.05;camY+=(-my*.3-camY)*.05;
+  cam.position.set(camX,camY,12.5);cam.lookAt(0,0,0);
+  renderer.render(scene,cam);
+  requestAnimationFrame(frame)};
+requestAnimationFrame(frame);ok=true;
+addEventListener('resize',()=>{renderer.setSize(innerWidth,innerHeight);cam.aspect=innerWidth/innerHeight;cam.updateProjectionMatrix()});
+if(document.fonts)document.fonts.ready.then(()=>{paintCup();cupTex.needsUpdate=true});
+}catch(e){gl.style.display='none'}
+
+/* ---------- loader ---------- */
+const done=()=>{$('#load').classList.add('out');intro()};
+Promise.race([document.fonts?document.fonts.ready:Promise.resolve(),new Promise(r=>setTimeout(r,2500))]).then(()=>setTimeout(done,500));
+
+/* ---------- GSAP ---------- */
+function intro(){if(!hasG||RM)return;
+  gsap.from('#hero h1 .in',{yPercent:110,rotate:6,stagger:.09,duration:1.1,ease:'expo.out'});
+  gsap.from('#hero .kick,#hero .lead,#hero .row,#hero .where',{y:30,opacity:0,stagger:.1,duration:.9,delay:.4,ease:'power3.out'});
+  gsap.from('nav',{y:-80,opacity:0,duration:1,delay:.3,ease:'power3.out'})}
+if(hasG&&!RM){
+  gsap.to('#hero h1 .in',{yPercent:-60,opacity:0,stagger:.05,ease:'none',scrollTrigger:{trigger:'#hero',start:'top top',end:'bottom 20%',scrub:true}});
+  $$('.marq .tr').forEach(t=>{const d=+t.dataset.d;if(d<0)gsap.set(t,{xPercent:-25});const tw=gsap.to(t,{xPercent:d>0?-25:0,repeat:-1,duration:20,ease:'none'});
+    ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity()/300;gsap.to(tw,{timeScale:(1+Math.abs(v))*(v<0?-1:1),duration:.3,overwrite:true})}})});
+  $$('.grp').forEach(g=>gsap.from(g.querySelectorAll('li'),{y:50,opacity:0,rotate:4,stagger:.05,duration:.8,ease:'back.out(1.7)',scrollTrigger:{trigger:g,start:'top 85%'}}));
+  $$('#coffee h2,#stores .head>*').forEach(el=>gsap.from(el,{y:70,opacity:0,duration:1,ease:'power3.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
+  gsap.from('.shop',{y:120,rotate:(i)=>i?4:-4,opacity:0,stagger:.15,duration:1.1,ease:'power3.out',scrollTrigger:{trigger:'.shops',start:'top 85%'}});
+  gsap.from('#delivery h2',{scale:.6,opacity:0,ease:'none',scrollTrigger:{trigger:'#delivery',start:'top 80%',end:'top 10%',scrub:1}});
+  gsap.to('.speed',{yPercent:30,ease:'none',scrollTrigger:{trigger:'#delivery',start:'top bottom',end:'bottom top',scrub:true}});
+  gsap.from('.areas span',{y:30,opacity:0,stagger:.03,duration:.6,scrollTrigger:{trigger:'.areas',start:'top 90%'}});
+  gsap.from('.fbig>*',{y:60,opacity:0,stagger:.12,duration:1,scrollTrigger:{trigger:'.fbig',start:'top 85%'}});
+  $$('.ig figure').forEach((f,i)=>{gsap.from(f,{y:140,rotate:[-6,4,-4,6][i],opacity:0,duration:1.1,ease:'power3.out',delay:i*.08,scrollTrigger:{trigger:'.ig',start:'top 85%'}});
+    gsap.fromTo(f.querySelector('img'),{yPercent:-12},{yPercent:0,ease:'none',scrollTrigger:{trigger:f,start:'top bottom',end:'bottom top',scrub:true}})});
+  gsap.from('#insta .head>*',{y:60,opacity:0,stagger:.1,duration:1,scrollTrigger:{trigger:'#insta',start:'top 85%'}});
+  ScrollTrigger.addEventListener('refresh',measure);
+}
+}
+</script>
+</body>
+</html>
