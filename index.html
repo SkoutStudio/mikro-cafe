@@ -76,8 +76,17 @@ section{position:relative}
 
 /* coffee */
 .cgrid{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:clamp(20px,5vw,70px);align-items:center}
-.basics{font:800 clamp(24px,2.6vw,38px)/1.15 var(--cond);text-transform:uppercase;margin:30px 0 0;max-width:24ch}
-#coffee .intro a{font-weight:700;color:var(--teal)}
+.build{border:3px solid var(--navy);background:#fff;box-shadow:8px 8px 0 var(--teal)}
+.brow{display:grid;grid-template-columns:90px minmax(0,1fr);gap:12px;align-items:start;padding:14px 16px;border-bottom:2px dashed rgba(13,43,49,.25)}
+.brow b{font:900 20px/1 var(--cond);text-transform:uppercase;padding-top:9px}
+.brow div{display:flex;flex-wrap:wrap;gap:6px}
+.brow button{font:800 16px/1 var(--cond);text-transform:uppercase;letter-spacing:.02em;border:2px solid var(--navy);background:#fff;color:var(--navy);padding:8px 11px;cursor:pointer}
+.brow button:hover{background:#e9f6f8}
+.brow button.on{background:var(--navy);color:var(--white)}
+.bsum{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;padding:14px 16px;background:var(--sun)}
+.bsum strong{font:900 20px var(--cond);text-transform:uppercase}
+.bsum .btn{box-shadow:4px 4px 0 var(--white)}
+#coffee .intro{margin:24px 0 28px}
 #coffee h2 em{font-style:normal;color:var(--teal)}
 #coffee .intro{font-size:clamp(18px,1.5vw,21px);max-width:40ch;margin:26px 0 34px}
 .taped{position:relative;background:#fff;padding:10px 10px 44px;box-shadow:0 16px 34px rgba(13,43,49,.25);transform:rotate(var(--r,3deg));margin:0}
@@ -87,20 +96,25 @@ section{position:relative}
 .freddo{display:grid;grid-template-columns:repeat(2,minmax(0,240px));gap:30px;justify-content:center}
 .freddo .taped:nth-child(2){--r:-4deg;margin-top:30px}
 
-/* specials (pinned) */
-#special{height:460vh;position:relative;background:var(--sp,#0d2b31);color:var(--spc,#fffdf8);transition:background .6s,color .6s}
-.spin{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
-.spgrid{height:100%;display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);align-items:center;gap:30px}
-.spgrid>.slot{height:78vh}
-.splist{position:relative;height:clamp(380px,56vh,540px);margin-top:26px}
-.splist article{position:absolute;inset:0;opacity:0;transform:translateY(40px);transition:opacity .5s,transform .6s cubic-bezier(.2,.8,.2,1);pointer-events:none}
-.splist article.on{opacity:1;transform:none}
-.splist .num{font:900 clamp(20px,2vw,26px)/1 var(--cond);letter-spacing:.08em;opacity:.7}
-.splist h3{font-size:clamp(56px,7.4vw,120px);line-height:.84;margin:10px 0 18px}
-.splist p{font-size:clamp(18px,1.5vw,21px);max-width:34ch;margin:0}
-.spdots{display:flex;gap:8px}
-.spdots i{width:46px;height:8px;background:currentColor;opacity:.25;transition:opacity .3s}
-.spdots i.on{opacity:1}
+/* specials */
+#special{background:var(--navy);color:var(--white)}
+#special h2 em{font-style:normal;color:var(--sun)}
+.sphead{display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap}
+.sphead p{max-width:34ch;margin:0;font-size:18px;opacity:.9}
+.spgrid{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,60px);margin-top:44px;align-items:center}
+.spcards{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.spcards button{all:unset;box-sizing:border-box;cursor:pointer;display:flex;flex-direction:column;gap:10px;padding:20px 18px 18px;border:3px solid rgba(255,253,248,.35);color:var(--white);transition:background .2s,border-color .2s,box-shadow .2s;min-height:190px}
+.spcards button:hover{border-color:var(--white)}
+.spcards button:focus-visible{outline:3px solid var(--teal);outline-offset:3px}
+.spcards button.on{background:var(--sun);border-color:var(--sun);color:var(--navy);box-shadow:8px 8px 0 var(--teal)}
+.spcards .top{display:flex;justify-content:space-between;align-items:center}
+.spcards .no{font:900 18px/1 var(--cond);letter-spacing:.08em;opacity:.75}
+.spcards .sw{width:30px;height:30px;border-radius:50%;border:3px solid currentColor}
+.spcards strong{font:900 clamp(26px,2.4vw,34px)/.92 var(--cond);text-transform:uppercase}
+.spcards span.d{font-size:15px;line-height:1.4;opacity:.9}
+.spcup{display:flex;flex-direction:column;align-items:center}
+.spcup .slot{width:100%;height:min(62vh,560px)}
+.spnow{margin:6px 0 0;font:900 22px/1.1 var(--cond);text-transform:uppercase;color:var(--sun);text-align:center;min-height:1.1em}
 
 /* menu */
 #menu{background:var(--navy);color:var(--white)}
@@ -178,10 +192,17 @@ footer .flogo{width:min(260px,60%);justify-self:end;opacity:.9}
   .sunwrap{width:min(80%,380px);margin-top:26px}
   .cgrid,.mgrid,.dgrid,.ihead,.fgrid{grid-template-columns:minmax(0,1fr)}
   .tix{grid-template-columns:minmax(0,1fr)}
-  .spgrid{grid-template-columns:minmax(0,1fr);grid-template-rows:auto 1fr;align-content:start;padding-top:84px;gap:0}
-  .spgrid>.slot{height:auto;min-height:0;align-self:stretch;margin-bottom:20px}
-  .splist{height:clamp(200px,30vh,260px);margin-top:16px}
-  .splist h3{font-size:clamp(44px,13vw,70px)}
+  .spgrid{grid-template-columns:minmax(0,1fr);margin-top:24px;gap:10px}
+  .spcup{order:-1}
+  .spcup .slot{height:210px}
+  .spnow{font-size:18px}
+  .spcards{gap:10px}
+  .spcards button{min-height:0;padding:12px 11px;gap:6px}
+  .spcards .sw{width:22px;height:22px}
+  .spcards strong{font-size:20px}
+  .spcards span.d{display:none}
+  .brow{grid-template-columns:minmax(0,1fr);gap:8px}
+  .brow b{padding-top:0}
   .ig{grid-template-columns:repeat(2,minmax(0,1fr));gap:18px}
   .ig small{display:none}.ig .taped{padding-bottom:44px}
   .grid4{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -233,10 +254,15 @@ footer .flogo{width:min(260px,60%);justify-self:end;opacity:.9}
 <section id="coffee" class="pad" data-f="1">
   <div class="wrap cgrid">
     <div>
-      <span class="tape">Ο καφές</span>
-      <h2 style="margin-top:22px">Τα κλασικά,<br><em>όπως τα ξέρεις.</em></h2>
-      <p class="basics">Espresso · Cappuccino · Latte · Freddo Espresso · Freddo Cappuccino · Ελληνικός · Φραπέ</p>
-      <p class="intro">Στο ριγέ ποτήρι, ζεστός ή παγωμένος, και με φυτική κρέμα αν το προτιμάς. Και μερικά που δεν θα βρεις παντού… <a href="#special">δες τα σπέσιαλ ↓</a></p>
+      <span class="tape">Ο καφές σου</span>
+      <h2 style="margin-top:22px">Φτιαγμένος<br><em>όπως τον θες.</em></h2>
+      <p class="intro">Από το πρώτο espresso του πρωινού μέχρι το freddo του απογεύματος. Πες μας πώς τον πίνεις και τον φτιάχνουμε ακριβώς έτσι, στο ριγέ ποτήρι που το ξεχωρίζεις από μακριά.</p>
+      <div class="build" id="build">
+        <div class="brow" data-r="0"><b>Καφές</b><div><button type="button">Espresso</button><button type="button">Cappuccino</button><button type="button">Latte</button><button type="button" class="on">Freddo Espresso</button><button type="button">Freddo Cappuccino</button><button type="button">Ελληνικός</button><button type="button">Φραπέ</button></div></div>
+        <div class="brow" data-r="1"><b>Ζάχαρη</b><div><button type="button">Σκέτος</button><button type="button" class="on">Μέτριος</button><button type="button">Γλυκός</button></div></div>
+        <div class="brow" data-r="2"><b>Γάλα</b><div><button type="button" class="on">Χωρίς</button><button type="button">Με γάλα</button><button type="button">Φυτική κρέμα</button></div></div>
+        <div class="bsum"><span>Ο καφές σου: <strong id="bsum">Freddo Espresso · μέτριος</strong></span><a class="btn" href="#delivery">Παράγγειλέ τον →</a></div>
+      </div>
     </div>
     <div class="freddo">
       <figure class="taped"><img src="img/freddo-esp.jpg" alt="Freddo espresso σε διάφανο ποτήρι ΜΙΚΡΟ"><figcaption>Freddo Espresso</figcaption></figure>
@@ -245,15 +271,15 @@ footer .flogo{width:min(260px,60%);justify-self:end;opacity:.9}
   </div>
 </section>
 
-<section id="special" data-f="2">
-  <div class="spin">
-    <div class="wrap spgrid">
-      <div class="sptext">
-        <span class="tape">Τα σπέσιαλ του ΜΙΚΡΟΥ</span>
-        <div class="splist" id="splist"></div>
-        <div class="spdots" id="spdots"></div>
-      </div>
-      <div class="slot" data-k="2"></div>
+<section id="special" class="pad" data-f="2">
+  <div class="wrap">
+    <div class="sphead">
+      <div><span class="tape">Τα σπέσιαλ</span><h2 style="margin-top:22px">Δοκίμασε κάτι<br><em>διαφορετικό.</em></h2></div>
+      <p>Τέσσερα ροφήματα που δεν θα βρεις παντού. Πάτα πάνω σε ένα για να το δεις στο ποτήρι.</p>
+    </div>
+    <div class="spgrid">
+      <div class="spcards" id="spcards" role="tablist" aria-label="Σπέσιαλ ροφήματα"></div>
+      <div class="spcup"><div class="slot" data-k="2"></div><p class="spnow" id="spnow" aria-live="polite"></p></div>
     </div>
   </div>
 </section>
@@ -352,8 +378,12 @@ const specials=[
   {n:'Καφές φίλτρου<br>με γεύση',p:'Ο φίλτρου που ξέρεις, με μια γεύση που δεν περιμένεις.',bg:'#0f5560',c:'#fffdf8',f:['#7a4a26','#5a321b','#3d2214','#24130a']}
 ];
 
-$('#splist').innerHTML=specials.map((d,i)=>`<article class="${i?'':'on'}"><span class="num">Σπέσιαλ 0${i+1} / 04</span><h3>${d.n}</h3><p>${d.p}</p></article>`).join('');
-$('#spdots').innerHTML=specials.map((d,i)=>`<i class="${i?'':'on'}"></i>`).join('');
+$('#spcards').innerHTML=specials.map((d,i)=>`<button type="button" role="tab" aria-selected="${!i}" class="${i?'':'on'}"><span class="top"><span class="no">0${i+1}</span><i class="sw" style="background:${d.f[1]}"></i></span><strong>${d.n}</strong><span class="d">${d.p}</span></button>`).join('');
+/* coffee builder */
+const bsum=$('#bsum');
+const upd=()=>{const v=$$('#build .brow').map(r=>r.querySelector('.on').textContent);
+  bsum.textContent=[v[0],v[1].toLowerCase(),v[2]==='Χωρίς'?'':v[2].toLowerCase()].filter(Boolean).join(' · ')};
+$$('#build .brow').forEach(r=>r.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>{r.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x===b));upd()})));
 const cats=[
   ['Πρωινό & brunch','brunch-1','Sando Scrambled Eggs, Egg Benedict, French Toast, ΜΙΚΡΟ Bagel'],
   ['Φούρνος','bake-1','Κουλούρι «Σαμιώτης», σπανακόπιτα ταψιού, μπουγάτσα, κρουασάν βουτύρου'],
@@ -379,11 +409,13 @@ $$('a[href^="#"]').forEach(a=>a.addEventListener('click',e=>{const t=$(a.getAttr
 
 /* stripes parallax */
 const hero=$('#hero');
-const spS=$('#special'),spA=$$('#splist article'),spD=$$('#spdots i');let spi=0,sprog=0;
-const setSp=i=>{if(i===spi)return;spi=i;spA.forEach((a,k)=>a.classList.toggle('on',k===i));spD.forEach((a,k)=>a.classList.toggle('on',k===i));
-  spS.style.setProperty('--sp',specials[i].bg);spS.style.setProperty('--spc',specials[i].c)};
-const onScroll=()=>{hero.style.setProperty('--x',(scrollY*.5)+'px');st.f=calcF();
-  const r=spS.getBoundingClientRect();sprog=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)));setSp(Math.min(3,Math.floor(sprog*4)))};
+const spS=$('#special'),spB=$$('#spcards button'),spNow=$('#spnow');let spi=-1,spinKick=0,spUser=false;
+const setSp=(i,user)=>{if(user)spUser=true;if(i===spi)return;if(spi>=0)spinKick+=Math.PI*2;spi=i;
+  spB.forEach((b,k)=>{b.classList.toggle('on',k===i);b.setAttribute('aria-selected',k===i)});
+  spNow.textContent='Στο ποτήρι: '+specials[i].n.replace('<br>',' ')};
+spB.forEach((b,k)=>b.addEventListener('click',()=>setSp(k,true)));setSp(0);
+setInterval(()=>{if(spUser||RM)return;const r=spS.getBoundingClientRect();if(r.top<innerHeight*.6&&r.bottom>innerHeight*.4)setSp((spi+1)%specials.length)},4500);
+const onScroll=()=>{hero.style.setProperty('--x',(scrollY*.5)+'px');st.f=calcF()};
 
 /* ---------- section marks → formation value ---------- */
 const secs=$$('[data-f]');let marks=[];
@@ -479,7 +511,7 @@ for(let i=0;i<18;i++){const m=new THREE.Sprite(new THREE.SpriteMaterial({map:ste
 const K=[
   {rx:.16,ry:0,rz:-.08,tw:0,or:1.9,ot:.35,sz:1},
   null,
-  {rx:.5,ry:3.1,rz:.12,tw:0,or:1.6,ot:.9,sz:.8},
+  {rx:.55,ry:3.1,rz:.12,tw:0,or:1.5,ot:.9,sz:.85},
   null,null,
   {rx:.14,ry:9.4,rz:.05,tw:1,or:1.3,ot:.3,sz:.9},
   null,null];
@@ -497,7 +529,7 @@ const P0=[0,1,2,3].map(()=>({x:0,y:0,s:1})),P1=[0,1,2,3].map(()=>({x:0,y:0,s:1})
 const poseFor=(i,arr)=>{const sl=slotsByK[i];for(let c=0;c<4;c++)slotPose(sl[Math.min(c,sl.length-1)],arr[c])};
 
 const M=new THREE.Matrix4(),Q=new THREE.Quaternion(),E=new THREE.Euler(),V=new THREE.Vector3(),S=new THREE.Vector3(),top=new THREE.Vector3();
-const clock=new THREE.Clock();let foamNow=-1,fs=0,mx=0,my=0;
+const clock=new THREE.Clock();let spinNow=0,foamNow=-1,fs=0,mx=0,my=0;
 addEventListener('pointermove',e=>{mx=e.clientX/innerWidth*2-1;my=e.clientY/innerHeight*2-1});
 const frame=()=>{
   const t=RM?0:clock.getElapsedTime();
@@ -511,7 +543,8 @@ const frame=()=>{
   {const want=fs<1.5?-1:spi;if(want!==foamNow){foamNow=want;setFoam(want)}}
   const p=n=>L(A[n],B[n],k);
   const tw=p('tw'),bob=Math.sin(t*1.2)*.05;
-  const spin=t*.3+scrollY*.0022+(i0===2||i1===2?sprog*Math.PI*6:0);
+  spinNow+=(spinKick-spinNow)*.06;
+  const spin=t*.3+scrollY*.0022+spinNow;
   cups.forEach((c,ci)=>{
     const a=P0[ci],b=P1[ci];
     let x=L(a.x,b.x,k),y=L(a.y,b.y,k),s=L(a.s*A.sz,b.s*B.sz,k);
@@ -547,7 +580,8 @@ if(hasG&&!RM){
   $$('.marq .tr').forEach(t=>{const d=+t.dataset.d;if(d<0)gsap.set(t,{xPercent:-25});const tw=gsap.to(t,{xPercent:d>0?-25:0,repeat:-1,duration:22,ease:'none'});
     ScrollTrigger.create({onUpdate:s=>{const v=s.getVelocity()/300;gsap.to(tw,{timeScale:(1+Math.abs(v))*(v<0?-1:1),duration:.3,overwrite:true})}})});
   $$('section h2').forEach(el=>gsap.from(el,{yPercent:40,opacity:0,duration:1,ease:'power4.out',scrollTrigger:{trigger:el,start:'top 88%'}}));
-  gsap.from('.basics',{y:40,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.basics',start:'top 90%'}});
+  gsap.from('.build',{y:50,opacity:0,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.build',start:'top 90%'}});
+  gsap.from('.spcards button',{y:50,opacity:0,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.spcards',start:'top 88%'}});
   gsap.from('.tix article',{x:-80,opacity:0,rotate:-4,stagger:.08,duration:.8,ease:'power3.out',scrollTrigger:{trigger:'.tix',start:'top 85%'}});
   $$('.freddo .taped,.ig .taped').forEach((f,i)=>gsap.from(f,{y:120,rotate:(i%2?12:-12),opacity:0,duration:1,ease:'back.out(1.3)',delay:(i%4)*.08,scrollTrigger:{trigger:f.parentNode,start:'top 85%'}}));
   gsap.from('.grid4>article',{y:100,opacity:0,stagger:.1,duration:.9,ease:'power3.out',scrollTrigger:{trigger:'.grid4',start:'top 85%'}});
